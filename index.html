@@ -55,6 +55,7 @@ button,.btn{display:block;width:100%;padding:13px 12px;border:0;border-radius:11
 .mini-metrics .metric{margin:0}
 .mini-body a:not(.btn){color:#176a55;overflow-wrap:anywhere}
 @media(min-width:500px){.mini-metrics{grid-template-columns:1fr 1fr}.mini-metrics .metric:last-child{grid-column:1/-1}}
+input::placeholder{color:#74817c;opacity:1}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Q1. 貯金50万円でも退職して大丈夫ですか？","acceptedAnswer":{"@type":"Answer","text":"毎月の支出と健康・家庭の事情によります。予備費を残し、住民税・国保・年金も確認して、休む期間の資金を計算しましょう。生活が厳しい場合は自治体の無料相談を利用できます。"}},{"@type":"Question","name":"Q2. まだ働けないときも失業給付はもらえますか？","acceptedAnswer":{"@type":"Answer","text":"基本手当は働く意思と能力があることが条件です。病気等で30日以上働けない場合には受給期間延長の相談ができます。傷病手当金の可能性も加入中の保険者へ確認してください。"}},{"@type":"Question","name":"Q3. 退職後の手続きは何から始めればよいですか？","acceptedAnswer":{"@type":"Answer","text":"健康保険と年金の切替を早めに確認してください。必要な場合は原則14日以内に届出を行い、離職票が届いたら状況に応じハローワークへ相談しましょう。"}},{"@type":"Question","name":"Q4. 自己都合退職でも国保や年金は安くなりますか？","acceptedAnswer":{"@type":"Answer","text":"世帯所得による国保の軽減、国民年金の失業特例などの対象となる可能性があります。病気等による特定理由離職者も含め、離職理由や加入状況を自治体等に確認してください。"}},{"@type":"Question","name":"Q5. 家賃の支援は貯金がいくらまでなら対象ですか？","acceptedAnswer":{"@type":"Answer","text":"世帯の金融資産が自治体基準額の6倍以下（最大100万円）等の要件があります。世帯人数、収入、家賃、離職や活動の条件もあるので、自治体に確認してください。"}},{"@type":"Question","name":"Q6. 診断でヒットした制度はすべて受給できますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。ヒット数は入力内容から選んだ相談候補です。制度間の調整、審査、申請期限等があります。未確認の制度も含めて公的窓口に確認してください。"}},{"@type":"Question","name":"Q7. 貯金額や体調の回答は誰かに送信されますか？","acceptedAnswer":{"@type":"Answer","text":"診断はブラウザ内で計算し、入力内容を送信・保存する機能はありません。Xへのシェアを選ぶとランク、生活できる日数、相談候補数が投稿画面へ渡ります。金額や体調、個別制度名は渡しません。"}}]}
@@ -64,12 +65,12 @@ button,.btn{display:block;width:100%;padding:13px 12px;border:0;border-radius:11
 <header><div><small>TAISHOKU OMAMORI</small><h1>退職お守り</h1><p style="font-size:20px;font-weight:bold;margin-bottom:8px;color:#fff">まだ、次の仕事は考えなくていい。</p><p>会社を辞めたあと、貯金で何日休める？ 生活費と手続き、使えるかもしれない支援を一緒に確認しよう。全国対応・無料・登録不要。</p></div></header>
 <main>
 <section id="diagnosis">
-<h2>退職後の生活費・10秒クイック診断</h2><p class="sub">まずは3つの数字だけ。入力例は自由に変更できます。</p>
-<form id="form">
+<h2>退職後の生活費・10秒クイック診断</h2><p class="sub">まずは3つの数字だけ。ご自身の金額を入力してください。</p>
+<form id="form" autocomplete="off">
 <fieldset>
-<label class="field"><b>現在の貯金（すぐ使えるお金）</b><span class="unit"><input id="cash" type="number" min="0" max="100000" step="0.1" value="60" required inputmode="decimal">万円</span></label>
-<label class="field"><b>毎月の最低生活費（家賃含む）</b><span class="unit"><input id="life" type="number" min="0.1" max="10000" step="0.1" value="18" required inputmode="decimal">万円</span><small>家賃・食費・光熱費・返済など。詳細設定に入力する税や保険料は重複させないでください。</small></label>
-<label class="field"><b>現在の手取り月収</b><span class="unit"><input id="salary" type="number" min="0" max="100000" step="0.1" value="25" required inputmode="decimal">万円</span></label>
+<label class="field"><b>現在の貯金（すぐ使えるお金）</b><span class="unit"><input id="cash" type="number" min="0" max="100000" step="0.1" placeholder="例：60" required inputmode="decimal">万円</span></label>
+<label class="field"><b>毎月の最低生活費（家賃含む）</b><span class="unit"><input id="life" type="number" min="0.1" max="10000" step="0.1" placeholder="例：18" required inputmode="decimal">万円</span><small>家賃・食費・光熱費・返済など。詳細設定に入力する税や保険料は重複させないでください。</small></label>
+<label class="field"><b>現在の手取り月収</b><span class="unit"><input id="salary" type="number" min="0" max="100000" step="0.1" placeholder="例：25" required inputmode="decimal">万円</span></label>
 </fieldset>
 <details id="advanced"><summary>詳細設定を開く（退職予定日・有給・賞与・失業給付・税金・公的支援）</summary>
 <fieldset><legend>退職の準備</legend>
@@ -81,7 +82,7 @@ button,.btn{display:block;width:100%;padding:13px 12px;border:0;border-radius:11
 <label class="field"><b>賞与の支給予定月</b><input id="bonusMonth" type="month"></label>
 </div>
 <label class="check"><input id="bonusOK" type="checkbox">支給条件を確認済み。支給月より後に退職する場合の賞与を試算に加える（同じ月は安全側で除外）</label>
-<label class="field"><b>希望する休養期間（月）</b><input id="gap" type="number" min="0" max="36" step="1" value="3" inputmode="numeric"><small>次の仕事や入社日を決める必要はありません。</small></label>
+<label class="field"><b>希望する休養期間（月）</b><input id="gap" type="number" min="0" max="36" step="1" placeholder="例：3" inputmode="numeric"><small>未入力の場合は3ヶ月で試算します。次の仕事や入社日を決める必要はありません。</small></label>
 <label class="field"><b>一時支出・残したい予備費（万円）</b><input id="reserve" type="number" min="0" max="100000" step="0.1" placeholder="例：10" inputmode="decimal"><small>引っ越しなどの一時支出と予備資金の合計。貯金から先に確保します。</small></label>
 </fieldset>
 <fieldset><legend>退職後の税金・保険料</legend>
@@ -114,8 +115,8 @@ button,.btn{display:block;width:100%;padding:13px 12px;border:0;border-radius:11
 <label class="field"><b>退職時の年齢区分（失業給付の計算は20〜64歳）</b><select id="age"><option value="other">選択してください</option><option value="29">20〜29歳</option><option value="34">30〜34歳</option><option value="39">35〜39歳</option><option value="44">40〜44歳</option><option value="59">45〜59歳</option><option value="64">60〜64歳</option><option value="outside">その他の年齢（給付額計算対象外）</option></select></label>
 <label class="field"><b>離職直前6ヶ月の平均額面月収（万円）</b><input id="gross" type="number" min="0.1" max="10000" step="0.1" placeholder="賞与を除く平均賃金" inputmode="decimal"></label>
 <label class="field"><b>雇用保険の通算加入年数</b><input id="years" type="number" min="0" max="40" step="0.1" placeholder="例：3.5（勤続年数とは別）" inputmode="decimal"></label>
-<label class="field"><b>退職理由の想定</b><select id="reason"><option value="self">通常の自己都合（原則1ヶ月の給付制限）</option><option value="company">会社都合（倒産・解雇等の認定を想定）</option><option value="repeat">自己都合の給付制限3ヶ月に該当する想定</option><option value="unknown">その他・不明</option></select></label>
-<label class="field"><b>退職から求職申込みまでの日数（仮定）</b><input id="applyLag" type="number" min="1" max="90" step="1" value="14" inputmode="numeric"></label>
+<label class="field"><b>退職理由の想定</b><select id="reason"><option value="unknown">選択してください・不明</option><option value="self">通常の自己都合（原則1ヶ月の給付制限）</option><option value="company">会社都合（倒産・解雇等の認定を想定）</option><option value="repeat">自己都合の給付制限3ヶ月に該当する想定</option></select></label>
+<label class="field"><b>退職から求職申込みまでの日数（仮定）</b><input id="applyLag" type="number" min="1" max="90" step="1" placeholder="例：14" inputmode="numeric"><small>未入力の場合は14日後に申し込むと仮定します。</small></label>
 <label class="field"><b>今すぐ働ける状態で、求職する意思がありますか？</b><select id="able"><option value="unknown">まだわからない・休養を優先</option><option value="yes">はい</option><option value="no">いいえ（今は休みたい・働けない）</option></select></label>
 <label class="check"><input id="eligible" type="checkbox">すぐに働ける状態で求職し、離職前の加入要件（通常は2年間に12ヶ月、倒産・解雇等は1年間に6ヶ月）を満たす見込みとして試算する</label>
 <small>実際の資格・離職理由はハローワークが判断します。受給確定前の金額は生活資金と比較表に加えません。令和8年8月改定表を使用。将来の改定は未反映。休養中で現在働けない場合には基本手当を見込まないようにしています。</small>
@@ -196,7 +197,7 @@ button,.btn{display:block;width:100%;padding:13px 12px;border:0;border-radius:11
 <label class="field"><b>退職時の年齢区分</b><select id="uAge" required><option value="">選択してください</option><option value="29">20〜29歳</option><option value="34">30〜34歳</option><option value="39">35〜39歳</option><option value="44">40〜44歳</option><option value="59">45〜59歳</option><option value="64">60〜64歳</option></select><small>20〜64歳の一般被保険者を対象とする概算です。</small></label>
 <label class="field"><b>離職前6ヶ月の平均額面月収</b><span class="unit"><input id="uGross" type="number" min="0.1" max="10000" step="0.1" inputmode="decimal" placeholder="例：30" required>万円</span><small>手取りではなく、賞与を除く税引き前の平均賃金。</small></label>
 <label class="field"><b>雇用保険の通算加入年数</b><select id="uYears" required><option value="">選択してください</option><option value="0">6ヶ月未満</option><option value="6">6ヶ月以上〜1年未満</option><option value="12">1年以上〜5年未満</option><option value="60">5年以上〜10年未満</option><option value="120">10年以上〜20年未満</option><option value="240">20年以上</option></select><small>勤続年数と異なることがあります。加入の空白期間や過去の受給で通算できない期間もあります。</small></label>
-<label class="field"><b>退職理由</b><select id="uReason" required><option value="self">自己都合（通常）</option><option value="company">会社都合（倒産・解雇等）</option></select></label>
+<label class="field"><b>退職理由</b><select id="uReason" required><option value="">選択してください</option><option value="self">自己都合（通常）</option><option value="company">会社都合（倒産・解雇等）</option></select></label>
 <button type="submit">失業保険の金額を計算する</button>
 </form>
 <div class="mini-result" id="uResult" hidden aria-live="polite">
@@ -218,7 +219,7 @@ button,.btn{display:block;width:100%;padding:13px 12px;border:0;border-radius:11
 <div class="mini-body">
 <form id="sicknessForm" autocomplete="off">
 <label class="field"><b>直近12ヶ月の平均額面月収（標準報酬月額の目安）</b><span class="unit"><input id="sGross" type="number" min="0.1" max="139" step="0.1" inputmode="decimal" placeholder="例：30" required>万円</span><small>できれば支給開始月までの直近12ヶ月の標準報酬月額の平均を入力。額面月収は代用した概算です。健康保険の加入が12ヶ月未満の場合は計算の基礎額が異なります。加入中の健康保険へ確認してください。</small></label>
-<label class="field"><b>休職・療養予定の期間</b><span class="unit"><input id="sMonths" type="number" min="1" max="18" step="1" inputmode="numeric" value="3" required>ヶ月</span><small>1〜18ヶ月（1ヶ月＝30日で試算）。</small></label>
+<label class="field"><b>休職・療養予定の期間</b><span class="unit"><input id="sMonths" type="number" min="1" max="18" step="1" inputmode="numeric" placeholder="例：3" required>ヶ月</span><small>1〜18ヶ月（1ヶ月＝30日で試算）。</small></label>
 <button type="submit">傷病手当金の金額を計算する</button>
 </form>
 <div class="mini-result" id="sResult" hidden aria-live="polite">
