@@ -66,15 +66,80 @@ button,.btn{display:block;width:100%;padding:13px 12px;border:0;border-radius:11
 .mini-body a:not(.btn){color:#176a55;overflow-wrap:anywhere}
 @media(min-width:500px){.mini-metrics{grid-template-columns:1fr 1fr}.mini-metrics .metric:last-child{grid-column:1/-1}}
 input::placeholder{color:#74817c;opacity:1}
+/* Optional, privacy-first sharing */
+.share-panel{padding:0;background:#f5faf6;border:1px solid #9bbfad;overflow:hidden}
+.share-panel>summary{padding:14px;color:#176a55;min-height:48px}
+.share-panel[open]>summary{margin:0;border-bottom:1px solid #dce5e2}
+.share-inner{padding:14px;background:white}
+.share-inner .check{margin:8px 0}
+.share-label{font-size:14px;font-weight:700;display:block;margin:12px 0 6px}
+#shareText{display:block;width:100%;padding:10px;border:1px solid #acbdb8;border-radius:10px;background:#f8faf9;color:#172d36;font:inherit;font-size:16px;resize:vertical;line-height:1.6}
+.share-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.share-grid>*{min-width:0;font-size:14px;padding:12px 5px}
+.share-x{background:#172d36}.share-line{background:#087d41}
+.share-image-panel{margin:12px 0 0;padding:10px}
+.share-image-body{display:grid;gap:8px}
+#shareImage{width:100%;height:auto;border-radius:10px;display:block;border:1px solid #dce5e2}
+#shareStatus:empty{display:none}
+@media(max-width:320px){.share-grid{grid-template-columns:1fr}}
+
+/* Local-only planning and printable report */
+.plan-tools{display:grid;gap:9px;margin:16px 0}.plan-tools button{margin:0}
+.chart-panel{border:1px solid #dce5e2;border-radius:14px;padding:13px;background:#fbfdfc;margin:12px 0}
+.asset-chart{display:block;width:100%;height:auto;overflow:visible}
+.chart-legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;font-weight:700;margin:8px 0}
+.chart-legend span::before{content:"";display:inline-block;width:22px;margin-right:6px;border-top:3px solid #176a55;vertical-align:middle}
+.chart-legend span:nth-child(2)::before{border-top:3px dashed #5264a6}
+.chart-legend span:nth-child(3)::before{border-top:2px dotted #aa4934}
+.chart-summary{display:grid;gap:7px;margin:12px 0}.chart-summary p{margin:0;padding:8px 10px;background:#edf4ef;border-radius:8px;font-size:14px}
+.chart-summary p:last-child{background:#eff1fa}.chart-summary b{display:block}
+.compact-table table{min-width:0;font-size:13px}.compact-table th,.compact-table td{white-space:normal;overflow-wrap:anywhere;padding:9px 7px}
+#planTable table{min-width:290px;table-layout:fixed}#planTable th:first-child{width:29%}#planTable button{font-size:12px;min-height:38px;padding:7px 3px;margin:4px 0}
+#planTable .delete-plan{color:#a63d25!important;border-color:#d6aaa0!important}
+#planTable thead th:not(:first-child){overflow-wrap:anywhere}
+.local-note{font-size:13px;color:#526762;line-height:1.6}
+.local-actions{display:grid;gap:8px;margin:12px 0}.local-actions button{font-size:14px}
+.progress-list{display:grid;gap:4px;padding:0;list-style:none}.progress-list label{display:flex;gap:10px;align-items:flex-start;padding:11px 8px;background:#f4f8f5;border-radius:9px;font-size:15px}
+.progress-list input{width:21px;height:21px;flex-shrink:0;accent-color:#176a55;margin:2px 0}
+#progressPanel,#planPanel{scroll-margin-top:14px}
+#progressCount{display:block;font-size:17px;color:#176a55}
+.calendar input:checked+span,.progress-list input:checked+span{color:#176a55;text-decoration:line-through}
+#printReport{display:none}
+@media(min-width:500px){.chart-summary{grid-template-columns:1fr 1fr}.local-actions{grid-template-columns:1fr 1fr}}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+ html,body{background:#fff!important;color:#172d36!important;margin:0!important;padding:0!important;font:10pt/1.4 sans-serif;scroll-behavior:auto}
+ body.print-ready>header,body.print-ready>main,body.print-ready>footer{display:none!important}
+ body.print-ready>#printReport{display:block!important;width:100%;max-width:none;margin:0;padding:0}
+ #printReport *{box-shadow:none!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #printReport .print-sheet{margin:0;padding:0;break-after:page;page-break-after:always}
+ #printReport .print-sheet:last-child{break-after:auto;page-break-after:auto}
+ #printReport h1{font-size:19pt;margin:0 0 3mm;line-height:1.2}
+ #printReport h2{font-size:13pt;margin:4mm 0 2mm;line-height:1.3}
+ #printReport p{margin:1.4mm 0;font-size:9.5pt;line-height:1.45}
+ #printReport .print-head{border-bottom:1px solid #a9bdb2;padding-bottom:2mm;margin-bottom:3mm}
+ #printReport .print-top{display:grid;grid-template-columns:1fr 1fr;gap:2mm;margin:2mm 0}
+ #printReport .print-top div{border:1px solid #c9d8d0;border-radius:2mm;padding:2mm;break-inside:avoid}
+ #printReport .print-top strong{display:block;font-size:14pt;color:#176a55;overflow-wrap:anywhere}
+ #printReport .chart-panel{padding:2mm;margin:2mm 0;break-inside:avoid}
+ #printReport .asset-chart{max-height:91mm}
+ #printReport .chart-legend{font-size:9pt;margin:1mm 0}
+ #printReport .print-items{padding:0;list-style:none;margin:0}
+ #printReport .print-items li{border-bottom:1px solid #d6dfda;padding:1.5mm 0;break-inside:avoid;page-break-inside:avoid}
+ #printReport .print-items b{font-size:10pt}
+ #printReport .print-items p{margin:0.5mm 0;font-size:9pt}
+ #printReport .print-caution{color:#455b51;font-size:8.5pt}
+}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Q1. 貯金50万円でも退職して大丈夫ですか？","acceptedAnswer":{"@type":"Answer","text":"毎月の支出と健康・家庭の事情によります。予備費を残し、住民税・国保・年金も確認して、休む期間の資金を計算しましょう。生活が厳しい場合は自治体の無料相談を利用できます。"}},{"@type":"Question","name":"Q2. まだ働けないときも失業給付はもらえますか？","acceptedAnswer":{"@type":"Answer","text":"基本手当は働く意思と能力があることが条件です。病気等で30日以上働けない場合には受給期間延長の相談ができます。傷病手当金の可能性も加入中の保険者へ確認してください。"}},{"@type":"Question","name":"Q3. 退職後の手続きは何から始めればよいですか？","acceptedAnswer":{"@type":"Answer","text":"健康保険と年金の切替を早めに確認してください。必要な場合は原則14日以内に届出を行い、離職票が届いたら状況に応じハローワークへ相談しましょう。"}},{"@type":"Question","name":"Q4. 自己都合退職でも国保や年金は安くなりますか？","acceptedAnswer":{"@type":"Answer","text":"世帯所得による国保の軽減、国民年金の失業特例などの対象となる可能性があります。病気等による特定理由離職者も含め、離職理由や加入状況を自治体等に確認してください。"}},{"@type":"Question","name":"Q5. 家賃の支援は貯金がいくらまでなら対象ですか？","acceptedAnswer":{"@type":"Answer","text":"世帯の金融資産が自治体基準額の6倍以下（最大100万円）等の要件があります。世帯人数、収入、家賃、離職や活動の条件もあるので、自治体に確認してください。"}},{"@type":"Question","name":"Q6. 診断でヒットした制度はすべて受給できますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。ヒット数は入力内容から選んだ相談候補です。制度間の調整、審査、申請期限等があります。未確認の制度も含めて公的窓口に確認してください。"}},{"@type":"Question","name":"Q7. 貯金額や体調の回答は誰かに送信されますか？","acceptedAnswer":{"@type":"Answer","text":"診断はブラウザ内で計算し、入力内容を送信・保存する機能はありません。Xへのシェアを選ぶとランク、生活できる日数、相談候補数が投稿画面へ渡ります。金額や体調、個別制度名は渡しません。"}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Q1. 貯金50万円でも退職して大丈夫ですか？","acceptedAnswer":{"@type":"Answer","text":"毎月の支出と健康・家庭の事情によります。予備費を残し、住民税・国保・年金も確認して、休む期間の資金を計算しましょう。生活が厳しい場合は自治体の無料相談を利用できます。"}},{"@type":"Question","name":"Q2. まだ働けないときも失業給付はもらえますか？","acceptedAnswer":{"@type":"Answer","text":"基本手当は働く意思と能力があることが条件です。病気等で30日以上働けない場合には受給期間延長の相談ができます。傷病手当金の可能性も加入中の保険者へ確認してください。"}},{"@type":"Question","name":"Q3. 退職後の手続きは何から始めればよいですか？","acceptedAnswer":{"@type":"Answer","text":"健康保険と年金の切替を早めに確認してください。必要な場合は原則14日以内に届出を行い、離職票が届いたら状況に応じハローワークへ相談しましょう。"}},{"@type":"Question","name":"Q4. 自己都合退職でも国保や年金は安くなりますか？","acceptedAnswer":{"@type":"Answer","text":"世帯所得による国保の軽減、国民年金の失業特例などの対象となる可能性があります。病気等による特定理由離職者も含め、離職理由や加入状況を自治体等に確認してください。"}},{"@type":"Question","name":"Q5. 家賃の支援は貯金がいくらまでなら対象ですか？","acceptedAnswer":{"@type":"Answer","text":"世帯の金融資産が自治体基準額の6倍以下（最大100万円）等の要件があります。世帯人数、収入、家賃、離職や活動の条件もあるので、自治体に確認してください。"}},{"@type":"Question","name":"Q6. 診断でヒットした制度はすべて受給できますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。ヒット数は入力内容から選んだ相談候補です。制度間の調整、審査、申請期限等があります。未確認の制度も含めて公的窓口に確認してください。"}},{"@type":"Question","name":"Q7. 貯金額や体調の回答は誰かに送信されますか？","acceptedAnswer":{"@type":"Answer","text":"診断はブラウザ内で計算し、入力値を運営者には送信しません。プランは保存ボタンを押したときだけ、チェックリストはチェック時に、このブラウザの端末内に保存します。保存データはいつでも削除できます。共有は任意で、初期状態ではサイト紹介文とURLのみを共有します。「日数の目安も含める」を選んだ場合だけ試算日数が共有文・画像に追加されます。貯金額・給与・体調・ランク・相談候補数や制度名は共有しません。"}}]}
 </script>
 </head>
 <body>
 <header><div><small>TAISHOKU OMAMORI</small><h1>退職お守り</h1><p style="font-size:20px;font-weight:bold;margin-bottom:8px;color:#fff">まだ、次の仕事は考えなくていい。</p><p>会社を辞めたあと、貯金で何日休める？ 退職後のお金・生活費、失業保険や傷病手当金、必要な手続きと使えるかもしれない支援を一緒に確認しよう。全国対応・無料・登録不要。</p></div></header>
 <main>
 <section id="diagnosis">
+<noscript><p class="notice">診断・グラフ・保存にはJavaScriptが必要です。ブラウザの設定で有効にしてください。</p></noscript>
 <h2>退職後のお金・生活費｜10秒クイック診断</h2><p class="sub">まずは3つの数字だけ。ご自身の金額を入力してください。</p>
 <form id="form" autocomplete="off">
 <fieldset>
@@ -148,15 +213,17 @@ input::placeholder{color:#74817c;opacity:1}
 <label class="field"><b>落ち着いたら職業訓練や学び直しを検討しますか？</b><select id="study"><option value="unknown">まだ決めていない</option><option value="yes">はい</option><option value="no">今は考えない</option></select></label>
 <label class="field"><b>教育訓練給付金の過去の利用</b><select id="eduHistory"><option value="unknown">不明</option><option value="first">初めて</option><option value="repeat">利用したことがある</option></select></label>
 </details>
-<small>回答は端末内だけで計算し、保存・送信しません。該当表示は申請の相談候補で、受給資格が確定するものではありません。</small>
+<small>回答は端末内だけで計算し、送信しません。プランを保存した場合のみ回答も端末内に保存します。該当表示は申請の相談候補で、受給資格が確定するものではありません。</small>
 </fieldset>
 </details>
 <button type="submit">無料でお守り診断する</button>
-<p class="muted" style="text-align:center;margin-bottom:0">数字は端末の中だけで計算され、保存されません。</p>
+<p class="muted" style="text-align:center;margin-bottom:0">数字は端末内だけで計算されます。プラン保存は任意。すべて無料・診断回数無制限です。</p>
 </form>
 <nav class="quick-links" aria-label="単独計算とガイド">
 <a href="#unemployment-tool">失業保険だけ計算する</a>
 <a href="#sickness-tool">傷病手当金だけ計算する</a>
+<a href="#planPanel">保存した退職プランを比較する</a>
+<a href="#progressPanel">退職準備・14日間チェックリスト</a>
 <a href="#guide">退職後の手続き・よくある質問</a>
 <a href="/savings">貯金50万・100万円で何ヶ月暮らせる？</a>
 <a href="/benefits">退職後にもらえるお金・減免制度</a>
@@ -169,12 +236,46 @@ input::placeholder{color:#74817c;opacity:1}
 <div class="soft" id="savingTip"></div>
 <div id="rankBox" class="rank"><strong id="rank">-</strong><div><b id="rankTitle"></b><p id="rankText"></p></div></div>
 <p id="unknownNote" class="notice"></p>
+<details id="sharePanel" class="share-panel">
+<summary>お守り診断をシェア・画像保存する</summary>
+<div class="share-inner">
+<p class="sub">退職後のお金が不安な人に、無料の診断を届けよう。公開する内容を選べます。</p>
+<label class="check"><input type="checkbox" id="shareIncludeDays">日数の目安も含める（任意）</label>
+<p class="muted">初期状態はサイト紹介だけ。日数を含める場合も、貯金額・給与・体調・ランク・相談候補数は共有しません。</p>
+<label for="shareText" class="share-label">共有する文章</label>
+<textarea id="shareText" readonly rows="5" spellcheck="false"></textarea>
+<div class="share-grid">
+<a id="share" class="btn share-x" target="_blank" rel="noopener noreferrer">Xで共有</a>
+<a id="shareLine" class="btn share-line" target="_blank" rel="noopener noreferrer">LINEで共有</a>
+<button type="button" class="outline" id="shareCopy">文章をコピー</button>
+<button type="button" class="outline" id="shareNative" hidden>その他のアプリ</button>
+</div>
+<details id="shareImagePanel" class="share-image-panel"><summary>シェア画像を表示・保存</summary>
+<div class="share-image-body">
+<img id="shareImage" alt="退職お守りの共有画像" width="1080" height="720" hidden>
+<a id="shareDownload" class="btn" download="taishoku-omamori.png" hidden>PNG画像を保存</a>
+<button type="button" class="outline" id="shareImageNative" hidden>画像を共有・写真に保存</button>
+<p class="muted">iPhoneでは画像を長押しして保存することもできます。SNSに投稿する際はコピーした紹介文も添えると、サイトへ移動できます。</p>
+</div></details>
+<p id="shareStatus" class="muted" role="status"></p>
+</div></details>
 <div class="metric"><small>希望する休養期間のための必要資金</small><b id="needed"></b><small id="needText"></small></div>
 <div class="metric"><small>毎月の生活予算（入力済み分）</small><b id="monthly"></b><small id="monthlyText"></small></div>
 <div id="urgent" class="urgent" hidden><b>生活費が足りなくなる前に、公的窓口へ。</b><p>今すぐ働けなくても相談できます。家賃や食費を確保できない場合はお住まいの自治体の生活困窮者自立相談支援窓口・福祉事務所へ。困っていることだけ伝えれば大丈夫です。</p><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000059425.html" target="_blank" rel="noopener noreferrer">生活困窮者自立支援制度の案内</a></div>
-<h3>退職後14日間のお守りカレンダー</h3>
-<p class="sub" id="scheduleIntro"></p><ol id="calendar" class="calendar"></ol>
-<p class="muted">チェックはこの画面内のみ。日付は目安で、休日・年末年始・窓口の開庁日は未調整です。期限前の営業日に確認してください。</p>
+<h3>退職後12ヶ月間の資産推移</h3>
+<p class="sub">退職時に生活に使える貯金（予備費・一時支出を引いた額）から、毎月の残高がどう変化するか比較します。</p>
+<div id="chartPanel" class="chart-panel"></div>
+<p class="muted" id="chartNote"></p>
+<details><summary>月ごとの残高を数字で見る</summary><div class="tablewrap compact-table"><table><thead><tr><th>経過月</th><th>標準</th><th>節約</th></tr></thead><tbody id="chartRows"></tbody></table></div></details>
+<div class="plan-tools">
+<button type="button" class="secondary" id="printBtn">診断結果をPDFで保存・印刷する</button>
+<p class="muted">iPhoneは印刷プレビューから共有・ファイルに保存できます。PDFには金額などが含まれます。</p>
+<label class="field"><b>プラン名（任意）</b><input id="planName" maxlength="30" placeholder="例：ボーナス後に退職" autocomplete="off"></label>
+<button type="button" id="savePlan">今の条件をプランとして保存する（最大3件）</button>
+<p class="muted">直近の診断時の入力と結果を端末に保存。条件を変更したら再診断してください。</p>
+<a class="btn outline" href="#planPanel">保存したプランを比較する</a>
+<a class="btn outline" href="#progressPanel">退職準備・14日間のお守りカレンダーを見る</a>
+</div>
 <h3>退職タイミング別・生活資金比較</h3>
 <p class="sub">在職中の手取り−生活費を毎月貯める想定。表は横に動かせます。</p>
 <div class="tablewrap" tabindex="0" role="region" aria-label="退職時期別比較表"><table><thead><tr><th>時期／退職日</th><th>退職時の貯金</th><th>休養後の残高</th><th>賞与加算</th><th>有給取得・最終出社目安</th><th>住民税／健康保険<br>月額見込み</th></tr></thead><tbody id="rows"></tbody></table></div>
@@ -185,11 +286,29 @@ input::placeholder{color:#74817c;opacity:1}
 <div class="support-summary"><b id="supportCount">--件ヒット</b><p class="sub" id="supportDetail"></p></div>
 <p class="sub">ヒットは相談候補で、受給決定ではありません。0件でも対象外とは限りません。詳細設定の「体調と公的支援」などを回答すると、候補の確認精度が上がります。未確認の制度もすべて表示します。</p>
 <div id="supports" class="support-grid"></div>
-<h3>お守り結果をシェア</h3>
-<a id="share" class="btn secondary" target="_blank" rel="noopener noreferrer">Xでお守り結果をシェア</a>
-<p class="muted">投稿画面にランク・日数・相談候補数だけを渡します。貯金額・給与・体調・個別の制度名は含まれません。相談候補数も公開したくない場合は投稿画面で削除できます。投稿前に内容を確認できます。</p>
+
 <a class="btn outline" href="https://x.com/taishokuomamori" target="_blank" rel="noopener noreferrer">公式Xをフォローする（任意）</a>
 <a class="btn outline" href="#diagnosis">入力を変更する</a>
+</section>
+<section id="planPanel">
+<h2>保存した退職プランを比較する</h2>
+<p class="sub">最大3件。保存した時点の試算を並べます。呼び出すと入力が戻り、今日を基準に再計算します。</p>
+<p id="planStatus" class="local-note" role="status"></p>
+<p id="planEmpty" class="soft">まだ保存したプランはありません。無料診断の結果から保存できます。</p>
+<div id="planTable" class="tablewrap compact-table" tabindex="0" role="region" aria-label="保存した退職プラン比較" hidden><table><thead id="planHead"></thead><tbody id="planBody"></tbody></table></div>
+<div class="local-actions"><button type="button" id="clearPlans" class="outline">プランを全削除</button><button type="button" id="clearLocal" class="outline">端末の保存データを全削除</button></div>
+<p class="local-note">プラン・チェックは端末内（LocalStorage）のみ。履歴とWebサイトデータの消去でデータが消えることがあります。全削除はプラン・チェックの両方をワンタップで消去します（元に戻せません）。ほかの端末には同期しません。</p>
+</section>
+<section id="progressPanel">
+<h2>退職準備チェックリスト</h2>
+<p class="sub">一つずつ確認できたらチェック。ブラウザを閉じても端末内に進捗を保存します。</p>
+<b id="progressCount"></b>
+<ul id="preChecklist" class="progress-list"></ul>
+<h3>退職後14日間のお守りカレンダー</h3>
+<p class="sub" id="scheduleIntro"></p><ol id="calendar" class="calendar"></ol>
+<p class="muted">退職日の変更でも同じタスクのチェックを引き継ぎます。日付は目安で、休日・年末年始・窓口の開庁日は未調整です。期限前の営業日に確認してください。</p>
+<button type="button" class="outline" id="resetChecks">チェックリストをリセットする</button>
+<p id="checkStatus" class="local-note" role="status"></p>
 </section>
 <section id="actions" hidden>
 <h2>少しでも安心して休むために</h2><p class="sub">必要なものだけ。公的な無料相談を先に利用しても大丈夫です。<span id="actionIntro"></span></p><p class="muted">広告（PR）｜利用は任意です。サービスによって有料・条件付きの場合があります。</p>
@@ -285,7 +404,7 @@ input::placeholder{color:#74817c;opacity:1}
 <details class="guide-topic"><summary><h3>Q6. 診断でヒットした制度はすべて受給できますか？</h3></summary>
 <p>いいえ。ヒット数は入力内容から選んだ相談候補です。制度間の調整、審査、申請期限等があります。未確認の制度も含めて公的窓口に確認してください。</p></details>
 <details class="guide-topic"><summary><h3>Q7. 貯金額や体調の回答は誰かに送信されますか？</h3></summary>
-<p>診断はブラウザ内で計算し、入力内容を送信・保存する機能はありません。Xへのシェアを選ぶとランク、生活できる日数、相談候補数が投稿画面へ渡ります。金額や体調、個別制度名は渡しません。</p></details>
+<p>診断はブラウザ内で計算し、入力値を運営者には送信しません。プランは保存ボタンを押したときだけ、チェックリストはチェック時に、このブラウザの端末内に保存します。保存データはいつでも削除できます。共有は任意で、初期状態ではサイト紹介文とURLのみを共有します。「日数の目安も含める」を選んだ場合だけ試算日数が共有文・画像に追加されます。貯金額・給与・体調・ランク・相談候補数や制度名は共有しません。</p></details>
 </div>
 <h3>公式情報・計算の根拠</h3>
 <ul class="source-list">
@@ -316,7 +435,7 @@ input::placeholder{color:#74817c;opacity:1}
 </div>
 <p class="muted">X：<a href="https://x.com/taishokuomamori" target="_blank" rel="noopener noreferrer">@taishokuomamori</a>（プロフィールのメッセージから）<br>メール：<a href="mailto:taishoku-omamori@outlook.jp">taishoku-omamori@outlook.jp</a></p>
 <h3>プライバシーポリシー</h3>
-<p class="legal">診断や単独計算機で入力した金額・体調などはブラウザ内で計算し、本ツールには運営者へ入力値を送信・保存する機能はありません。公開先のサービスはサイト閲覧に伴う通常の通信記録を取得する場合があります。Xでのシェアや外部サイトへの移動は任意です。移動先のプライバシーポリシーをご確認ください。</p>
+<p class="legal">診断や単独計算機で入力した金額・体調などはブラウザ内で計算し、本ツールは運営者へ入力値を送信しません。プラン保存を選んだ場合のみ金額・体調等の回答と診断概要を端末内のLocalStorageに保存し、チェックリストはチェック状態と退職予定日を自動保存します。ブラウザの履歴とWebサイトデータを消去すると保存内容が消える場合があります。プライベートブラウズでは保存できない、または閉じると消える場合があります。「端末の保存データを全削除」でいつでもワンタップ削除できます。共有端末では保存に注意してください。PDF・共有画像は別ファイルとして端末に残るため、必要に応じて個別に削除してください。公開先のサービスはサイト閲覧に伴う通常の通信記録を取得する場合があります。SNS等への共有・画像保存・外部サイトへの移動は任意です。共有先に渡す内容は共有欄のプレビューで確認してください。移動先のプライバシーポリシーをご確認ください。</p>
 <p class="legal">当サイトでは、アクセス状況やサイトの表示品質を把握・改善するため、Cloudflare Web Analyticsを利用しています。閲覧ページ、参照元、端末やブラウザの種類、表示速度などの統計に利用される情報がCloudflareへ送信されます。診断フォームの入力内容や計算結果を解析用に送る設定は行っていません。詳細は<a href="https://developers.cloudflare.com/web-analytics/about/" target="_blank" rel="noopener noreferrer">Cloudflare Web Analyticsの説明</a>および<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflareのプライバシーポリシー</a>をご確認ください。</p>
 <p class="legal">メールやXのDMでご連絡いただいた場合、メールアドレス・Xアカウント名・ご連絡内容等はご依頼・お問い合わせの確認および必要な対応のために使用します。法令等に基づく場合を除き、本人の同意なく問い合わせ内容を第三者に提供しません。外部サービスの利用には各サービスの方針が適用されます。個人情報に関するお問い合わせは上記メールアドレスまたは公式Xへご連絡ください。</p>
 <h3>広告掲載について</h3>
@@ -329,6 +448,7 @@ input::placeholder{color:#74817c;opacity:1}
 <p class="legal">※本ツールの計算・判定結果は2026年時点の公的制度をもとにした概算目安です。実際の受給資格・金額・免除可否はハローワーク・年金事務所・お住まいの自治体窓口にご確認ください。</p>
 </footer>
 </main>
+<div id="printReport" aria-hidden="true"></div>
 <script>
 "use strict";
 const $=id=>document.getElementById(id), txt=(id,s)=>$(id).textContent=s;
@@ -469,18 +589,19 @@ $("retireDate").min=iso(todayJST());
 function survive(cash,reserve,monthly){return monthly>0?Math.max(0,Math.floor(Math.max(0,cash-reserve)/monthly*30+1e-8)):null}
 function calendarItem(date,title,info,link,label){
  const li=document.createElement("li"),b=document.createElement("b"),h=document.createElement("h4"),p=document.createElement("p"),l=document.createElement("label"),ck=document.createElement("input"),span=document.createElement("span");
- b.textContent=date;h.textContent=title;p.textContent=info;ck.type="checkbox";span.textContent="確認できた";l.append(ck,span);li.append(b,h,p);
+ b.textContent=date;h.textContent=title;p.textContent=info;ck.type="checkbox";bindTask(ck,"calendar:"+title);span.textContent="確認できた";l.append(ck,span);li.append(b,h,p);
  if(link){const a=document.createElement("a");a.href=link;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;li.append(a)}
  li.append(l);$("calendar").append(li);
 }
-function schedule(base,r,leave,assumed){
+function schedule(base,r,leave,assumed,standalone=false){
+ checklistDate=iso(r);
  $("calendar").replaceChildren();
- txt("scheduleIntro","退職予定 "+fmt(r)+(assumed?"（未入力のため1ヶ月後を仮定）":"")+"。"+(leave===null?"有給を入力すると最終出社日も表示します。":"最終出社日（全日数消化の目安）："+fmt(lastWork(r,leave))+(lastWork(r,leave)<base?"（過去の日付。取得日を調整してください）":"")));
- if(yes("unwell"))calendarItem("退職前に早めに","体調と傷病手当金の相談","主治医・加入中の健康保険へ。退職後も継続受給する条件（保険加入期間、待期、退職日の就労状況等）を退職前に確認。勤続年数（"+(num("tenure")===null?"未入力":num("tenure")+"年")+"）だけで継続健康保険の加入期間は判定できません。","https://www.kyoukaikenpo.or.jp/faq/benefit/002/","協会けんぽの案内");
+ txt("scheduleIntro","退職予定 "+fmt(r)+(assumed?"（未入力のため1ヶ月後を仮定）":"")+"。"+(standalone?"診断すると入力に応じた日程・相談内容が表示されます。":leave===null?"有給を入力すると最終出社日も表示します。":"最終出社日（全日数消化の目安）："+fmt(lastWork(r,leave))+(lastWork(r,leave)<base?"（過去の日付。取得日を調整してください）":"")));
+ if(yes("unwell")||(standalone&&checkState.done["calendar:体調と傷病手当金の相談"]))calendarItem("退職前に早めに","体調と傷病手当金の相談","主治医・加入中の健康保険へ。退職後も継続受給する条件（保険加入期間、待期、退職日の就労状況等）を退職前に確認。勤続年数（"+(num("tenure")===null?"未入力":num("tenure")+"年")+"）だけで継続健康保険の加入期間は判定できません。","https://www.kyoukaikenpo.or.jp/faq/benefit/002/","協会けんぽの案内");
  calendarItem(fmt(r),"退職日：会社へ返却・書類を依頼","社員証・鍵・貸与品・会社の資格確認書などを返却（マイナンバーカードは返さない）。離職票、健康保険資格喪失証明書、源泉徴収票、退職証明書が必要なら交付方法・送付先を確認。");
  calendarItem(fmt(plusDays(r,1))+" ～ "+fmt(plusDays(r,14))+"（目安）","役所：健康保険と年金","国保に加入する場合は資格喪失証明書等を持参。国民年金第1号への変更が必要な場合も手続きし、免除・猶予、国保軽減の相談を。扶養に入る場合は家族の勤務先へ。任意継続は資格喪失日から20日以内が原則。","https://www.nenkin.go.jp/service/kokunen/kanyu/20140710-04.html","国民年金の加入手続き");
  calendarItem(fmt(plusDays(r,10))+" ～ "+fmt(plusDays(r,14))+"頃","離職票の到着を確認","会社からの発送または条件を満たす場合の電子交付を確認。退職翌々日から10日を過ぎても届かなければ会社へ進捗確認、届かない場合はハローワークへ。","https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000139508.html","離職票・基本手当の公式Q&A");
- calendarItem("離職票の到着後","失業給付または受給期間延長の確認",yes("able")?"働ける状態で求職する場合、住所地のハローワークで離職票等を提出。受給資格・離職理由を確認。":"今すぐ働く意思・能力がない場合は基本手当の受給要件を満たしません。ただし受給期間には期限があるので先に相談できます。病気等で30日以上働けない場合の受給期間延長について早めに相談。","https://www.hellowork.mhlw.go.jp/insurance/insurance_basicbenefit.html","基本手当・受給期間延長");
+ calendarItem("離職票の到着後","失業給付または受給期間延長の確認",standalone?"求職できる状態なら基本手当、すぐ働けない場合は受給期間延長についてハローワークに確認。":yes("able")?"働ける状態で求職する場合、住所地のハローワークで離職票等を提出。受給資格・離職理由を確認。":"今すぐ働く意思・能力がない場合は基本手当の受給要件を満たしません。ただし受給期間には期限があるので先に相談できます。病気等で30日以上働けない場合の受給期間延長について早めに相談。","https://www.hellowork.mhlw.go.jp/insurance/insurance_basicbenefit.html","基本手当・受給期間延長");
  calendarItem("退職前から相談可・困ったら早めに","家賃・生活費・納税の相談","家賃補助は自治体の自立相談支援機関、傷病手当金は加入していた健康保険、住民税の猶予・減免は市税窓口へ。離職票の到着を待たずに相談できます。","https://corona-support.mhlw.go.jp/jukyokakuhokyufukin/index.html","住居確保給付金の案内");
 }
 function supportCandidates(days,age,reason,years,needed,cash){
@@ -560,16 +681,253 @@ function calculate(e){
   const b=document.createElement("b"),s=document.createElement("small");b.textContent=yen(daily)+"／日（"+bd+"日分）";
   s.textContent="満額の単純合計 "+yen(daily*bd)+"。退職予定 "+fmt(r)+"、求職申込想定 "+fmt(apply)+"、支給対象開始目安 "+fmt(start)+"、初回入金の仮置き "+fmt(first)+"。7日の待期・通常自己都合は原則1ヶ月の制限。認定・振込時期は個別に異なり、教育訓練等の制限解除・特例は未反映。2026年8月基準の金額で、将来の改定は未反映。資金には加えていません。";box.append(b,s);
  }
- const count=renderSupports(supportCandidates(days,age,reason,years,needed,cash));
- const url=new URL("https://twitter.com/intent/tweet");
- url.searchParams.set("text","退職お守り：お守りランク "+rank+"／休める日数の概算 "+days+"日／公的支援の相談候補 "+count+"件。焦らず、自分のペースで。");
- if(["https:","http:"].includes(location.protocol))url.searchParams.set("url",location.origin+location.pathname);
- $("share").href=url.href;
+ const candidates=supportCandidates(days,age,reason,years,needed,cash);
+ const hitCount=renderSupports(candidates);
+ const monthsUntil=plans.find(x=>+x.d===+r)?.months??Math.max(0,(r-base)/dayMS/30);
+ const paidBonus=$("bonusOK").checked&&bMonth&&bMonth>=monthKey(base)&&bMonth<monthKey(r)?bonus:0;
+ const projection=buildProjection(cash+monthsUntil*(salary-life)+paidBonus-reserve,monthly,reduced);
+ currentDiagnosis={form:captureForm(r),base:iso(base),date:iso(r),days,rank,title,needed,monthly,reserve,projection,hitCount,candidates:candidates.filter(x=>x.hit),unknown:unknown.join("・"),assumed:!selected};
+ renderProjection(projection,r,!selected,unknown); updateProgress(); renderPrint();
+ updateShareResult(days);
  txt("actionIntro",cash<needed?" まず無料の公的窓口を優先してください。":"");
  $("resultHeading").focus({preventScroll:true});$("result").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
 }
 $("form").addEventListener("invalid",e=>{for(let p=e.target.parentElement;p;p=p.parentElement)if(p.tagName==="DETAILS")p.open=true},true);
+
+// Sharing is local, opt-in, and contains only the displayed preview and canonical URL.
+const SHARE_SITE="https://taishoku-omamori.taishoku-omamori.workers.dev/";
+let shareDays=null,shareImageFile=null;
+function sharePayload(){
+ const include=$("shareIncludeDays").checked&&Number.isFinite(shareDays);
+ const text=include?"退職お守りで退職後の生活資金を試算したら、目安は"+shareDays.toLocaleString("ja-JP")+"日でした（入力条件による概算）。退職後のお金や手続きも無料で確認できます。":"退職後、貯金で何日暮らせる？ 生活資金・公的支援・退職後の手続きを無料で確認できる「退職お守り」。登録不要。";
+ return {include,text,url:SHARE_SITE,full:text+"\n"+SHARE_SITE};
+}
+function clearShareImage(){
+ shareImageFile=null;
+ $("shareImage").hidden=true;$("shareImage").removeAttribute("src");
+ $("shareDownload").hidden=true;$("shareDownload").removeAttribute("href");
+ $("shareImageNative").hidden=true;
+}
+function makeShareImage(){
+ clearShareImage();
+ const payload=sharePayload(),canvas=document.createElement("canvas");canvas.width=1080;canvas.height=720;
+ const c=canvas.getContext("2d");if(!c){txt("shareStatus","このブラウザは画像作成に対応していません。文章の共有はできます。");return;}
+ c.fillStyle="#172d36";c.fillRect(0,0,1080,720);
+ c.fillStyle="#a9e1cd";c.fillRect(60,54,80,7);
+ const font=(size,weight=400)=>{c.font=weight+" "+size+"px -apple-system, BlinkMacSystemFont, 'Hiragino Sans', Meiryo, sans-serif";};
+ const line=(str,x,y,size,color,weight=400,max=960)=>{font(size,weight);c.fillStyle=color;c.fillText(str,x,y,max);};
+ line("退職お守り",60,126,50,"#ffffff",700);
+ line("退職後の生活資金シミュレーション",60,175,29,"#c1d9d6");
+ c.fillStyle="#23454a";c.fillRect(60,220,960,280);
+ if(payload.include){
+  line("入力条件に基づく生活資金の目安",96,282,32,"#c1d9d6",500,888);
+  line(shareDays.toLocaleString("ja-JP")+"日",96,409,112,"#b6efca",800,888);
+  line("試算結果であり、退職の可否を示すものではありません。",96,465,24,"#d4e4e5",400,888);
+ }else{
+  line("退職後、貯金で",96,322,65,"#ffffff",700,888);
+  line("何日暮らせる？",96,420,78,"#b6efca",800,888);
+  line("生活費・公的支援・退職後の手続きを確認",96,465,28,"#d4e4e5",400,888);
+ }
+ line("無料・登録不要  ｜  退職お守り",60,576,34,"#ffffff",700);
+ line(SHARE_SITE,60,636,24,"#c1d9d6",400);
+ try{
+  const data=canvas.toDataURL("image/png");if(!data.startsWith("data:image/png"))throw Error("PNG unavailable");
+  $("shareImage").src=data;$("shareImage").alt=payload.include?"生活資金の目安 "+shareDays.toLocaleString("ja-JP")+"日・退職お守り":"退職後、貯金で何日暮らせる？ 退職お守り";
+  $("shareImage").hidden=false;$("shareDownload").href=data;$("shareDownload").hidden=false;
+  try{const binary=atob(data.split(",")[1]),bytes=Uint8Array.from(binary,ch=>ch.charCodeAt(0));shareImageFile=new File([bytes],"taishoku-omamori.png",{type:"image/png"});
+   $("shareImageNative").hidden=!(typeof navigator.share==="function"&&typeof navigator.canShare==="function"&&navigator.canShare({files:[shareImageFile]}));
+  }catch(_){shareImageFile=null;}
+ }catch(_){txt("shareStatus","画像を作成できませんでした。文章の共有はできます。");}
+}
+function syncShare(){
+ const payload=sharePayload();
+ $("shareText").value=payload.full;
+ const x=new URL("https://twitter.com/intent/tweet");x.searchParams.set("text",payload.text);x.searchParams.set("url",payload.url);
+ $("share").href=x.href;$("shareLine").href="https://line.me/R/share?text="+encodeURIComponent(payload.full);
+ $("shareNative").hidden=typeof navigator.share!=="function";
+ txt("shareStatus","");
+ clearShareImage();if($("shareImagePanel").open)makeShareImage();
+}
+function updateShareResult(days){
+ shareDays=days;
+ $("shareIncludeDays").checked=false;
+ syncShare();
+}
+$("shareIncludeDays").addEventListener("change",syncShare);
+$("shareImagePanel").addEventListener("toggle",()=>{if($("shareImagePanel").open)makeShareImage();});
+$("shareCopy").addEventListener("click",async()=>{
+ const message=sharePayload().full;
+ try{if(!navigator.clipboard||!navigator.clipboard.writeText)throw Error("Clipboard unavailable");await navigator.clipboard.writeText(message);txt("shareStatus","共有文をコピーしました。");}
+ catch(_){$("shareText").focus();$("shareText").select();$("shareText").setSelectionRange(0,message.length);txt("shareStatus","文章を選択しました。長押しメニューの「コピー」を押してください。");}
+});
+$("shareNative").addEventListener("click",async()=>{
+ const p=sharePayload();try{await navigator.share({text:p.text,url:p.url});}catch(e){if(e.name!=="AbortError")txt("shareStatus","端末の共有を開けませんでした。X・LINEまたは文章コピーをご利用ください。");}
+});
+$("shareImageNative").addEventListener("click",async()=>{
+ const f=shareImageFile;if(!f)return;
+ try{await navigator.share({files:[f]});}catch(e){if(e.name!=="AbortError")txt("shareStatus","画像を共有できませんでした。PNG画像を保存するか、画像を長押ししてください。");}
+});
+
+// Free, optional, device-only planning. No network calls are used for these features.
+const PLAN_KEY="taishoku-omamori.plans.v1", CHECK_KEY="taishoku-omamori.checks.v1";
+let currentDiagnosis=null,planState=[],checkState={done:{},date:""},checklistDate="",storageWarning="";
+const preTasks=[
+ ["date","退職日・最終出社日・有給残日数を確認する"],
+ ["budget","退職後の生活費・貯金・予備費を確認する"],
+ ["bonus","賞与・退職金の支給条件を会社に確認する"],
+ ["health","健康保険・年金の切替方法を確認する"],
+ ["documents","離職票・資格喪失証明書などの交付方法を確認する"],
+ ["consult","必要に応じて体調や傷病手当金を退職前に相談する"]
+];
+function makeEl(tag,value,cls){const n=document.createElement(tag);if(value!==undefined)n.textContent=value;if(cls)n.className=cls;return n}
+function readLocal(key,fallback){try{const v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v)}catch{storageWarning="端末内の保存データを読み込めませんでした。保存設定を確認してください。";return fallback}}
+function writeLocal(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}}
+function removeLocal(key){try{localStorage.removeItem(key);return true}catch{return false}}
+function validDate(s){return typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(+dateFrom(s))&&iso(dateFrom(s))===s}
+function captureForm(r){const state={};for(const f of $("form").querySelectorAll("input[id],select[id]"))state[f.id]=f.type==="checkbox"?f.checked:f.value;state.retireDate=iso(r);return state}
+function buildProjection(raw,monthly,reduced){
+ const starting=Math.round(raw),standard=[],saving=[];
+ for(let m=0;m<=12;m++){standard.push(Math.round(starting-m*monthly));saving.push(Math.round(starting-m*(monthly-reduced)))}
+ return {starting,monthly,reduced,standard,saving}
+}
+function firstDeficit(series){return series.findIndex(v=>v<0)}
+function dangerText(series){const i=firstDeficit(series);return i===-1?"12ヶ月以内はマイナスなし":i===0?"退職時点で不足":i+"ヶ月目にマイナス"}
+function svgEl(tag,attrs={},value){const el=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));if(value!==undefined)el.textContent=value;return el}
+function niceStep(x){const mag=10**Math.floor(Math.log10(Math.max(1,x)));return [1,2,5,10].map(n=>n*mag).find(n=>n>=x)||mag*10}
+function createChart(proj){
+ const svg=svgEl("svg",{viewBox:"0 0 650 320",class:"asset-chart",role:"img","aria-label":"退職後0〜12ヶ月の資金残高。標準："+dangerText(proj.standard)+"、節約："+dangerText(proj.saving)});
+ const all=[...proj.standard,...proj.saving,0],low=Math.min(...all),high=Math.max(...all);
+ const step=niceStep(Math.max(10000,(high-low)/4)),min=Math.floor(low/step)*step,max=Math.max(min+step,Math.ceil(high/step)*step);
+ const L=108,R=628,T=27,B=275,xx=m=>L+(R-L)*m/12,yy=v=>B-(B-T)*(v-min)/(max-min);
+ svg.append(svgEl("title",{},"12ヶ月間の貯金残高（予備費除外）"));
+ svg.append(svgEl("text",{x:10,y:17,fill:"#526762","font-size":15},"万円"));
+ for(let v=min;v<=max+step/2;v+=step){
+  const y=yy(v);svg.append(svgEl("line",{x1:L,x2:R,y1:y,y2:y,stroke:v===0?"#aa4934":"#dce5e2","stroke-width":v===0?2:1,"stroke-dasharray":v===0?"5 4":"none"}));
+  svg.append(svgEl("text",{x:L-7,y:y+5,"text-anchor":"end","font-size":14,fill:v===0?"#a63d25":"#526762"},(v/10000).toLocaleString("ja-JP",{maximumFractionDigits:2})));
+ }
+ for(const m of [0,3,6,9,12]){svg.append(svgEl("line",{x1:xx(m),x2:xx(m),y1:T,y2:B,stroke:"#e3ebe7"}));svg.append(svgEl("text",{x:xx(m),y:B+23,"text-anchor":"middle","font-size":14,fill:"#526762"},m===0?"退職時":m+"ヶ月"))}
+ for(const [series,color,dash] of [[proj.standard,"#176a55","none"],[proj.saving,"#5264a6","8 5"]]){
+  svg.append(svgEl("polyline",{points:series.map((v,i)=>xx(i)+","+yy(v)).join(" "),fill:"none",stroke:color,"stroke-width":3.6,"stroke-dasharray":dash,"stroke-linejoin":"round","stroke-linecap":"round"}));
+  for(const m of [0,3,6,9,12])svg.append(svgEl("circle",{cx:xx(m),cy:yy(series[m]),r:3.4,fill:color}));
+  const bad=firstDeficit(series);if(bad>=0)svg.append(svgEl("circle",{cx:xx(bad),cy:yy(series[bad]),r:6.2,fill:"#fff",stroke:color,"stroke-width":3}));
+ }
+ return svg
+}
+function chartContents(proj){
+ const wrap=document.createDocumentFragment(),legend=makeEl("div",undefined,"chart-legend");
+ for(const label of ["標準ルート","節約ルート","0円の危険ライン"])legend.append(makeEl("span",label));
+ const sum=makeEl("div",undefined,"chart-summary");
+ for(const [label,series] of [["標準ルート",proj.standard],["節約ルート",proj.saving]]){
+  const p=makeEl("p");p.append(makeEl("b",label),document.createTextNode(dangerText(series)+"／12ヶ月後 "+man(series[12])));sum.append(p)
+ }
+ wrap.append(legend,createChart(proj),sum);return wrap
+}
+function renderProjection(proj,r,assumed,unknown){
+ $("chartPanel").replaceChildren(chartContents(proj));
+ txt("chartNote","退職予定 "+fmt(r)+(assumed?"（1ヶ月後を仮定）":"")+"。退職時の生活用資金 "+yen(proj.starting)+"。毎月の支出は標準 "+yen(proj.monthly)+"、節約 "+yen(proj.monthly-proj.reduced)+"（月"+yen(proj.reduced)+"の固定費見直しを仮定）。在職中の貯金・確認済み賞与と予備費を反映。給付・退職金・再就職収入は含まない一定支出の試算です。"+(proj.reduced<15000?"必要な生活費を削らないよう、見直し額は最大1.5万円に制限しています。":"無理のない固定費見直しができる場合のみの参考値です。")+(unknown.length?" 未確認の費用（"+unknown.join("・")+"）は未加算です。":""));
+ $("chartRows").replaceChildren();
+ for(let i=0;i<=12;i++){const tr=makeEl("tr");cell(tr,i===0?"退職時":i+"ヶ月目",true);cell(tr,yen(proj.standard[i]),false,proj.standard[i]<0?"bad":"");cell(tr,yen(proj.saving[i]),false,proj.saving[i]<0?"bad":"");$("chartRows").append(tr)}
+}
+function bindTask(ck,key){
+ ck.dataset.task=key;ck.checked=checkState.done[key]===true;
+ ck.addEventListener("change",()=>{if(ck.checked)checkState.done[key]=true;else delete checkState.done[key];
+ checkState.date=checklistDate;const ok=writeLocal(CHECK_KEY,checkState);
+ txt("checkStatus",ok?"進捗をこの端末に保存しました。":"端末への保存に失敗しました。この画面内のチェックは使えます。");
+ updateProgress();
+ if(currentDiagnosis)renderPrint();
+ });
+}
+function updateProgress(){
+ const inputs=[...$("progressPanel").querySelectorAll("input[data-task]")];
+ txt("progressCount",inputs.filter(x=>x.checked).length+" / "+inputs.length+" 項目完了");
+}
+function buildPre(){for(const [key,label] of preTasks){
+ const li=makeEl("li"),l=makeEl("label"),ck=makeEl("input");ck.type="checkbox";bindTask(ck,"pre:"+key);l.append(ck,makeEl("span",label));li.append(l);$("preChecklist").append(li)
+}}
+function resetProgress(message){
+ checkState={done:{},date:""};for(const ck of $("progressPanel").querySelectorAll("input[data-task]"))ck.checked=false;updateProgress();
+ const ok=removeLocal(CHECK_KEY);txt("checkStatus",ok?message:"端末内データを削除できませんでした。ブラウザ設定から削除してください。");if(currentDiagnosis)renderPrint();return ok
+}
+function validPlan(x){return !!(x&&typeof x.name==="string"&&typeof x.id==="string"&&validDate(x.date)&&validDate(x.base)&&x.form&&typeof x.form==="object"&&x.summary&&typeof x.summary==="object"&&["monthly","starting","end","days","hitCount","savingEnd"].every(k=>Number.isFinite(x.summary[k]))&&typeof x.summary.danger==="string"&&typeof x.summary.savingDanger==="string")}
+function renderPlans(){
+ $("planEmpty").hidden=planState.length>0;$("planTable").hidden=!planState.length;$("clearPlans").disabled=!planState.length;
+ $("planHead").replaceChildren();$("planBody").replaceChildren();
+ if(!planState.length)return;
+ const head=makeEl("tr");head.append(makeEl("th","比較項目"));for(const p of planState){const h=makeEl("th",p.name);h.scope="col";head.append(h)}$("planHead").append(head);
+ const rows=[
+ ["退職予定日",p=>fmt(dateFrom(p.date))],["試算日",p=>fmt(dateFrom(p.base))],
+ ["退職時の生活用資金",p=>man(p.summary.starting)],["毎月の支出",p=>yen(p.summary.monthly)],
+ ["標準：不足時期",p=>p.summary.danger],["標準：12ヶ月後",p=>man(p.summary.end)],
+ ["節約：不足時期",p=>p.summary.savingDanger],["節約：12ヶ月後",p=>man(p.summary.savingEnd)],
+ ["今日から休める目安",p=>p.summary.days+"日"],["公的支援の相談候補",p=>p.summary.hitCount+"件"]
+ ];
+ for(const [label,get] of rows){const row=makeEl("tr");cell(row,label,true);for(const p of planState)cell(row,get(p));$("planBody").append(row)}
+ const row=makeEl("tr");cell(row,"操作",true);for(const p of planState){
+ const td=makeEl("td"),load=makeEl("button","呼び出す"),del=makeEl("button","削除","outline delete-plan");load.type=del.type="button";load.setAttribute("aria-label",p.name+"を呼び出す");del.setAttribute("aria-label",p.name+"を削除する");
+ load.addEventListener("click",()=>restorePlan(p));del.addEventListener("click",()=>{const next=planState.filter(x=>x.id!==p.id);if(writeLocal(PLAN_KEY,next)){planState=next;renderPlans();txt("planStatus","プランを削除しました。")}else txt("planStatus","削除できませんでした。端末の保存設定を確認してください。")});td.append(load,del);row.append(td)
+ }$("planBody").append(row)
+}
+function saveCurrentPlan(){
+ if(!currentDiagnosis)return;
+ if(planState.length>=3){txt("planStatus","3件保存済みです。不要なプランを削除してから保存できます。診断は引き続き無料・無制限です。");$("planPanel").scrollIntoView();return}
+ const c=currentDiagnosis, p=c.projection,used=new Set(planState.map(x=>x.id)),id=["A","B","C"].find(x=>!used.has(x));
+ const name=$("planName").value.trim()||"プラン"+id+"："+fmt(dateFrom(c.date));
+ const record={id,name,date:c.date,base:c.base,form:c.form,summary:{monthly:c.monthly,starting:p.starting,end:p.standard[12],savingEnd:p.saving[12],danger:dangerText(p.standard),savingDanger:dangerText(p.saving),days:c.days,hitCount:c.hitCount}};
+ const next=[...planState,record];
+ if(!writeLocal(PLAN_KEY,next)){txt("planStatus","保存できませんでした。プライベートブラウズや端末の設定を確認してください。");$("planPanel").scrollIntoView();return}
+ planState=next;$("planName").value="";renderPlans();txt("planStatus",name+"を保存しました（"+planState.length+"/3件）。");$("planPanel").scrollIntoView({behavior:"smooth"})
+}
+function restorePlan(p){
+ for(const f of $("form").querySelectorAll("input[id], select[id]")){
+  const v=p.form[f.id];if(f.type==="checkbox"){if(typeof v==="boolean")f.checked=v}else if(typeof v==="string")f.value=v;
+ }
+ toggleTax();$("advanced").open=true;
+ if(dateFrom(p.date)<todayJST()){txt("planStatus","保存した条件を呼び出しました。退職予定日が過去のため、今日以降に変更して再診断してください。");$("result").hidden=true;$("actions").hidden=true;currentDiagnosis=null;document.body.classList.remove("print-ready");$("diagnosis").scrollIntoView();$("retireDate").focus();return}
+ $("planName").value=p.name;txt("planStatus",p.name+"の条件を呼び出しました。保存時の入力で今日を基準に再計算します。");calculate()
+}
+function clearPlans(){if(removeLocal(PLAN_KEY)){planState=[];renderPlans();txt("planStatus","保存したプランをすべて削除しました。");return true}txt("planStatus","削除できませんでした。ブラウザ設定をご確認ください。");return false}
+function renderPrint(){
+ if(!currentDiagnosis)return;
+ const c=currentDiagnosis,report=$("printReport"),a=makeEl("div",undefined,"print-sheet"),b=makeEl("div",undefined,"print-sheet");
+ const head=makeEl("div",undefined,"print-head");head.append(makeEl("h1","退職お守り｜あなたの診断結果"),makeEl("p","試算日 "+fmt(dateFrom(c.base))+" ／ 退職予定 "+fmt(dateFrom(c.date))+(c.assumed?"（仮定）":"")));a.append(head);
+ const metrics=makeEl("div",undefined,"print-top");
+ for(const [label,value] of [["今日から休める日数の目安",c.days+"日"],["資金ランク",c.rank+"："+c.title],["毎月の生活予算",yen(c.monthly)],["希望休養に必要な資金",yen(c.needed)],["退職時の生活用資金",yen(c.projection.starting)],["確保する予備費",yen(c.reserve)]]){const d=makeEl("div");d.append(makeEl("span",label),makeEl("strong",value));metrics.append(d)}
+ a.append(metrics,makeEl("p",$("deadline").textContent));
+ const benefitLine=$("benefit").querySelector("b");a.append(makeEl("p","失業給付の目安："+(benefitLine?benefitLine.textContent+"（受給確定前の試算）":"未計算・受給要件の確認が必要")));
+ a.append(makeEl("h2","退職後12ヶ月間の資産推移"));
+ const chart=makeEl("div",undefined,"chart-panel");chart.append(chartContents(c.projection));a.append(chart,makeEl("p","節約ルートは月"+yen(c.projection.reduced)+"の固定費見直しを仮定。予備費は除外、給付・退職金・再就職収入は未加算。"+(c.unknown?" 未確認の費用（"+c.unknown+"）は未加算。":"")),makeEl("p","試算は概算であり、退職の可否・受給資格を判断するものではありません。","print-caution"));
+ b.append(makeEl("h1","手続き・公的支援の相談候補"),makeEl("h2","退職後14日間のお守りカレンダー"),makeEl("p",$("scheduleIntro").textContent));
+ const items=makeEl("ul",undefined,"print-items");
+ const brief=[
+ ["会社へ返却","返却物・離職票・資格喪失証明書等の交付確認"],
+ ["健康保険と年金","国保・年金・扶養等の必要手続き、任意継続の期限を確認"],
+ ["離職票の到着","発送状況を確認。届かなければ会社・ハローワークへ"],
+ ["失業給付","働ける状態に応じて基本手当または受給期間延長を相談"],
+ ["家賃・生活費","自治体・健康保険等の相談窓口へ"],
+ ["体調と傷病手当金","退職前に主治医・加入中の保険者に相談"]
+ ];
+ for(const li of $("calendar").children){const title=li.querySelector("h4").textContent,date=li.querySelector("b").textContent,checked=li.querySelector("input").checked;
+ const line=makeEl("li");line.append(makeEl("b",(checked?"☑ ":"□ ")+title),makeEl("p",date+"｜"+(brief.find(x=>title.includes(x[0]))?.[1]||"公式窓口へ確認")));items.append(line)}
+ b.append(items,makeEl("p","日付は目安。休日・窓口の開庁日は未調整です。期限前に確認してください。","print-caution"),makeEl("h2","公的支援の相談候補："+c.hitCount+"件"));
+ const list=makeEl("ul",undefined,"print-items");for(const x of c.candidates){const li=makeEl("li");li.append(makeEl("b",x.name),makeEl("p",x.why));list.append(li)}
+ if(c.hitCount) b.append(list);else b.append(makeEl("p","現時点でヒットした制度はありません。未確認の条件があるため、対象外とは限りません。"));
+ b.append(makeEl("p","相談候補は受給決定ではありません。申請先・審査・制度間の調整を公的窓口で確認してください。","print-caution"));
+ report.replaceChildren(a,b);document.body.classList.add("print-ready");
+}
+function initLocal(){
+ const stored=readLocal(PLAN_KEY,[]);planState=Array.isArray(stored)?stored.filter(validPlan).slice(0,3):[];
+ const checks=readLocal(CHECK_KEY,{done:{},date:""});if(checks&&checks.done&&typeof checks.done==="object"){const done={};for(const [k,v] of Object.entries(checks.done))if(v===true&&(k.startsWith("pre:")||k.startsWith("calendar:")))done[k]=true;checkState={done,date:validDate(checks.date)?checks.date:""}}
+ buildPre();const base=todayJST(),date=checkState.date?dateFrom(checkState.date):plusMonths(base,1);schedule(base,date,null,!checkState.date,true);updateProgress();renderPlans();
+ if(storageWarning){txt("planStatus",storageWarning);txt("checkStatus",storageWarning)}
+ $("savePlan").addEventListener("click",saveCurrentPlan);$("clearPlans").addEventListener("click",clearPlans);
+ $("resetChecks").addEventListener("click",()=>resetProgress("チェックをすべてリセットしました。"));
+ $("clearLocal").addEventListener("click",()=>{const p=clearPlans(),c=resetProgress("チェックをすべて削除しました。");if(p&&c)txt("planStatus","退職プランとチェックリストを端末から削除しました。");});
+ $("printBtn").addEventListener("click",()=>{if(currentDiagnosis){renderPrint();window.print()}});
+ window.addEventListener("beforeprint",renderPrint);
+}
+
 $("form").addEventListener("submit",calculate);
+initLocal();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9429d4e0b4594275a061e388ad4f8172"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
