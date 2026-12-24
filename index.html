@@ -80,7 +80,7 @@ input::placeholder{color:#74817c;opacity:1}
 <fieldset>
 <label class="field"><b>現在の貯金（すぐ使えるお金）</b><span class="unit"><input id="cash" type="number" min="0" max="100000" step="0.1" placeholder="例：60" required inputmode="decimal">万円</span></label>
 <label class="field"><b>毎月の最低生活費（家賃含む）</b><span class="unit"><input id="life" type="number" min="0.1" max="10000" step="0.1" placeholder="例：18" required inputmode="decimal">万円</span><small>家賃・食費・光熱費・返済など。詳細設定に入力する税や保険料は重複させないでください。</small></label>
-<label class="field"><b>現在の手取り月収</b><span class="unit"><input id="salary" type="number" min="0" max="100000" step="0.1" placeholder="例：25" required inputmode="decimal">万円</span></label>
+<label class="field"><b>現在の手取り月収</b><span class="unit"><input id="salary" type="number" min="0" max="100000" step="0.1" placeholder="例：25" required inputmode="decimal">万円</span><small>退職を先延ばしした場合の貯金予測に使います。今日から休む場合の日数には加えません。</small></label>
 </fieldset>
 <details id="advanced"><summary>詳細設定を開く（退職予定日・有給・賞与・失業給付・税金・公的支援）</summary>
 <fieldset><legend>退職の準備</legend>
@@ -158,6 +158,9 @@ input::placeholder{color:#74817c;opacity:1}
 <a href="#unemployment-tool">失業保険だけ計算する</a>
 <a href="#sickness-tool">傷病手当金だけ計算する</a>
 <a href="#guide">退職後の手続き・よくある質問</a>
+<a href="/savings">貯金50万・100万円で何ヶ月暮らせる？</a>
+<a href="/benefits">退職後にもらえるお金・減免制度</a>
+<a href="/checklist">退職後にやることチェックリスト</a>
 </nav>
 </section>
 <section id="result" class="result" hidden aria-live="polite">
@@ -180,7 +183,7 @@ input::placeholder{color:#74817c;opacity:1}
 <div id="benefit" class="metric"></div>
 <h3>あなたが使えるかもしれない国の支援・免除制度</h3>
 <div class="support-summary"><b id="supportCount">--件ヒット</b><p class="sub" id="supportDetail"></p></div>
-<p class="sub">一定の要件を満たす場合、対象となる可能性があります。ヒットは相談候補で、受給決定ではありません。未確認の制度もすべて表示します。</p>
+<p class="sub">ヒットは相談候補で、受給決定ではありません。0件でも対象外とは限りません。詳細設定の「体調と公的支援」などを回答すると、候補の確認精度が上がります。未確認の制度もすべて表示します。</p>
 <div id="supports" class="support-grid"></div>
 <h3>お守り結果をシェア</h3>
 <a id="share" class="btn secondary" target="_blank" rel="noopener noreferrer">Xでお守り結果をシェア</a>
