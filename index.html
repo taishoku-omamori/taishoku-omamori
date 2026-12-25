@@ -135,6 +135,13 @@ input::placeholder{color:#74817c;opacity:1}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Q1. 貯金50万円でも退職して大丈夫ですか？","acceptedAnswer":{"@type":"Answer","text":"毎月の支出と健康・家庭の事情によります。予備費を残し、住民税・国保・年金も確認して、休む期間の資金を計算しましょう。生活が厳しい場合は自治体の無料相談を利用できます。"}},{"@type":"Question","name":"Q2. まだ働けないときも失業給付はもらえますか？","acceptedAnswer":{"@type":"Answer","text":"基本手当は働く意思と能力があることが条件です。病気等で30日以上働けない場合には受給期間延長の相談ができます。傷病手当金の可能性も加入中の保険者へ確認してください。"}},{"@type":"Question","name":"Q3. 退職後の手続きは何から始めればよいですか？","acceptedAnswer":{"@type":"Answer","text":"健康保険と年金の切替を早めに確認してください。必要な場合は原則14日以内に届出を行い、離職票が届いたら状況に応じハローワークへ相談しましょう。"}},{"@type":"Question","name":"Q4. 自己都合退職でも国保や年金は安くなりますか？","acceptedAnswer":{"@type":"Answer","text":"世帯所得による国保の軽減、国民年金の失業特例などの対象となる可能性があります。病気等による特定理由離職者も含め、離職理由や加入状況を自治体等に確認してください。"}},{"@type":"Question","name":"Q5. 家賃の支援は貯金がいくらまでなら対象ですか？","acceptedAnswer":{"@type":"Answer","text":"世帯の金融資産が自治体基準額の6倍以下（最大100万円）等の要件があります。世帯人数、収入、家賃、離職や活動の条件もあるので、自治体に確認してください。"}},{"@type":"Question","name":"Q6. 診断でヒットした制度はすべて受給できますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。ヒット数は入力内容から選んだ相談候補です。制度間の調整、審査、申請期限等があります。未確認の制度も含めて公的窓口に確認してください。"}},{"@type":"Question","name":"Q7. 貯金額や体調の回答は誰かに送信されますか？","acceptedAnswer":{"@type":"Answer","text":"診断はブラウザ内で計算し、入力値を運営者には送信しません。プランは保存ボタンを押したときだけ、チェックリストはチェック時に、このブラウザの端末内に保存します。保存データはいつでも削除できます。共有は任意で、初期状態ではサイト紹介文とURLのみを共有します。「日数の目安も含める」を選んだ場合だけ試算日数が共有文・画像に追加されます。貯金額・給与・体調・ランク・相談候補数や制度名は共有しません。"}}]}
 </script>
+<meta property="og:image" content="https://taishoku-omamori.taishoku-omamori.workers.dev/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1254">
+<meta property="og:image:height" content="1254">
+<meta property="og:image:alt" content="退職お守りの緑色のお守り">
+<meta name="twitter:image" content="https://taishoku-omamori.taishoku-omamori.workers.dev/og-image.png">
+<meta name="twitter:image:alt" content="退職お守りの緑色のお守り">
 </head>
 <body>
 <header><div><small>TAISHOKU OMAMORI</small><h1>退職お守り</h1><p style="font-size:20px;font-weight:bold;margin-bottom:8px;color:#fff">まだ、次の仕事は考えなくていい。</p><p>会社を辞めたあと、貯金で何日休める？ 退職後のお金・生活費、失業保険や傷病手当金、必要な手続きと使えるかもしれない支援を一緒に確認しよう。全国対応・無料・登録不要。</p><p class="pr-policy">広告・PRを掲載しています。診断・保存機能はいつでも無料。広告の利用は任意です。</p></div></header>
@@ -229,7 +236,10 @@ input::placeholder{color:#74817c;opacity:1}
 <a href="/savings">貯金50万・100万円で何ヶ月暮らせる？</a>
 <a href="/benefits">退職後にもらえるお金・減免制度</a>
 <a href="/checklist">退職後にやることチェックリスト</a>
-<a href="#restart-guide">転職・携帯・電気代の見直し</a>
+<a href="/career">退職後の転職・仕事探し</a>
+<a href="/mobile">スマホ・通信費の見直し</a>
+<a href="/electricity">電気料金の見直し</a>
+<a href="/sell">使っていないものを売る・不用品買取ガイド</a>
 </nav>
 </section>
 <section id="result" class="result" hidden aria-live="polite">
@@ -288,6 +298,12 @@ input::placeholder{color:#74817c;opacity:1}
 <div class="support-summary"><b id="supportCount">--件ヒット</b><p class="sub" id="supportDetail"></p></div>
 <p class="sub">ヒットは相談候補で、受給決定ではありません。0件でも対象外とは限りません。詳細設定の「体調と公的支援」などを回答すると、候補の確認精度が上がります。未確認の制度もすべて表示します。</p>
 <div id="supports" class="support-grid"></div>
+<div class="next-guide" aria-label="生活の立て直しガイド"><h3>必要になったら、生活の立て直しを考える</h3>
+<p class="sub">今すぐ転職や契約をする必要はありません。働く準備ができたときや、固定費を見直したいときに。</p>
+<a href="/career">転職・仕事探しガイド<small>自分に合う転職相談・短期の仕事を確認</small></a>
+<a href="/mobile">スマホ・通信費の見直し<small>携帯契約・料金・支払い方法を確認</small></a>
+<a href="/sell">使っていないものを生活資金に<small>スマホ・ゲーム・フィギュアの買取を比較</small></a>
+<a href="/electricity">電気料金の見直し<small>契約条件を比較して固定費を整理</small></a></div>
 
 <a class="btn outline" href="https://x.com/taishokuomamori" target="_blank" rel="noopener noreferrer">公式Xをフォローする（任意）</a>
 <a class="btn outline" href="#diagnosis">入力を変更する</a>
@@ -317,11 +333,11 @@ input::placeholder{color:#74817c;opacity:1}
 <div class="ads" id="ads">
 <div class="ad" data-kind="cost"><h3>通信費を見直す</h3><p>スマホや光回線を比較し、無理なく支出を減らせるか確認。解約金や通信品質もチェック。</p><a class="btn" href="/mobile">通信費見直しガイド</a><a class="btn" data-url="【ここにA8等の広告URLを貼る】" data-label="通信費見直しの選択肢" target="_blank" rel="sponsored noopener noreferrer">広告準備中</a></div>
 <div class="ad" data-kind="fp"><h3>お金の相談</h3><p>税金・保険・家計を整理する無料相談の選択肢。相談料や商品紹介の有無を確認してください。</p><a class="btn" data-url="【ここにA8等の広告URLを貼る】" data-label="無料相談の条件を確認" target="_blank" rel="sponsored noopener noreferrer">広告準備中</a></div>
-<div class="ad" data-kind="sell"><h3>使っていない物を現金に</h3><p>服や本・ガジェットの宅配買取を確認。査定額、返送料、キャンセル条件に注意。</p><a class="btn" data-url="【ここにA8等の広告URLを貼る】" data-label="宅配買取を確認" target="_blank" rel="sponsored noopener noreferrer">広告準備中</a></div>
+<div class="ad" data-kind="sell"><h3>使っていない物を現金に</h3><p>スマホ、ゲーム、フィギュアなどの買取を比較。査定額、返送料、キャンセル条件を確認し、不要なものだけ検討しましょう。</p><a class="btn" href="/sell">不用品買取ガイド</a></div>
 <div class="ad" data-kind="exit"><h3>退職を伝えること自体がつらい</h3><p>一人で抱え込まないで。退職支援の料金・対応範囲を確認。有給や給付を保証するものではなく、交渉は弁護士・労働組合など適切な窓口へ。</p><a class="btn" data-url="【ここにA8等の広告URLを貼る】" data-label="退職支援の条件を確認" target="_blank" rel="sponsored noopener noreferrer">広告準備中</a></div>
 <div class="ad" data-kind="study"><h3>元気になってから、学び直す</h3><p>教育訓練給付金対象の指定講座を確認。種類・要件により支給率は20〜最大80％。先払い・受給要件を確認し、今すぐ申し込む必要はありません。</p><a class="btn" data-url="【ここにA8等の広告URLを貼る】" data-label="指定講座・費用を確認" target="_blank" rel="sponsored noopener noreferrer">広告準備中</a></div>
 </div></section>
-<section id="restart-guide"><h2>退職後の生活を整える</h2><p class="sub">働き方や固定費を見直したいときに。無理に転職や契約を急ぐ必要はありません。条件を比較して、必要なものだけ検討してください。</p><nav class="next-guide" aria-label="転職・固定費見直しガイド"><a href="/career">転職・仕事探しガイド<small>転職相談・短期バイト・フリーランスを希望別に確認</small></a><a href="/mobile">スマホ・通信費の見直し<small>月額だけでなく初期費用・解約条件も確認</small></a><a href="/electricity">電気料金の見直し<small>使用量・燃料費調整・市場変動を確認</small></a></nav></section>
+<section id="restart-guide"><h2>退職後の生活を整える</h2><p class="sub">働き方や固定費を見直したいときに。無理に転職や契約を急ぐ必要はありません。条件を比較して、必要なものだけ検討してください。</p><nav class="next-guide" aria-label="転職・固定費見直しガイド"><a href="/career">転職・仕事探しガイド<small>転職相談・短期バイト・フリーランスを希望別に確認</small></a><a href="/mobile">スマホ・通信費の見直し<small>月額だけでなく初期費用・解約条件も確認</small></a><a href="/electricity">電気料金の見直し<small>使用量・燃料費調整・市場変動を確認</small></a><a href="/sell">不用品買取ガイド<small>スマホ・ゲーム・フィギュアなどの売却を検討</small></a></nav></section>
 <section id="benefit-tools">
 <h2>退職後にもらえるお金・給付金のクイック計算</h2>
 <p class="sub">総合診断をしなくても、気になる給付金の金額を無料で試算できます。知りたい項目をタップしてください。</p>
@@ -440,11 +456,12 @@ input::placeholder{color:#74817c;opacity:1}
 <h3>プライバシーポリシー</h3>
 <p class="legal">診断や単独計算機で入力した金額・体調などはブラウザ内で計算し、本ツールは運営者へ入力値を送信しません。プラン保存を選んだ場合のみ金額・体調等の回答と診断概要を端末内のLocalStorageに保存し、チェックリストはチェック状態と退職予定日を自動保存します。ブラウザの履歴とWebサイトデータを消去すると保存内容が消える場合があります。プライベートブラウズでは保存できない、または閉じると消える場合があります。「端末の保存データを全削除」でいつでもワンタップ削除できます。共有端末では保存に注意してください。PDF・共有画像は別ファイルとして端末に残るため、必要に応じて個別に削除してください。公開先のサービスはサイト閲覧に伴う通常の通信記録を取得する場合があります。SNS等への共有・画像保存・外部サイトへの移動は任意です。共有先に渡す内容は共有欄のプレビューで確認してください。移動先のプライバシーポリシーをご確認ください。</p>
 <p class="legal">当サイトでは、アクセス状況やサイトの表示品質を把握・改善するため、Cloudflare Web Analyticsを利用しています。閲覧ページ、参照元、端末やブラウザの種類、表示速度などの統計に利用される情報がCloudflareへ送信されます。診断フォームの入力内容や計算結果を解析用に送る設定は行っていません。詳細は<a href="https://developers.cloudflare.com/web-analytics/about/" target="_blank" rel="noopener noreferrer">Cloudflare Web Analyticsの説明</a>および<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflareのプライバシーポリシー</a>をご確認ください。</p>
-<p class="legal">情報ガイドの一部（転職、通信費、電気料金、公的支援）では、閲覧者が同意した場合にのみGoogle アナリティクスを使用し、閲覧ページや参照元、端末・ブラウザ等の利用状況を計測します。診断・貯金計算・チェックリストのページではGoogle アナリティクスを読み込まない設定です。各情報ガイドの「アクセス解析の設定」から同意を変更できます。詳細は<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer">Google のプライバシーポリシー</a>をご確認ください。</p>
+<p class="legal">情報ガイドの一部（転職、通信費、電気料金、公的支援、不用品買取）では、閲覧者が同意した場合にのみGoogle アナリティクスを使用し、閲覧ページや参照元、端末・ブラウザ等の利用状況、転職・通信費・不用品買取ガイドの広告リンクのクリックを計測します。診断・貯金計算・チェックリストのページではGoogle アナリティクスを読み込まない設定です。各情報ガイドの「アクセス解析の設定」から同意を変更できます。詳細は<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer">Google のプライバシーポリシー</a>をご確認ください。</p>
 <p class="legal">広告リンク・広告画像は成果計測等のためA8.netのサーバーと通信することがあります。<a href="https://www.a8.net/" target="_blank" rel="noopener noreferrer">A8.net</a>および広告主の情報もご確認ください。</p>
+<p class="legal">一部の情報ガイドでは忍者AdMax（忍者ツールズ株式会社）を利用し、広告の表示・クリック等で運営者が報酬を受け取る場合があります。広告配信・効果測定のため、広告配信事業者が閲覧時の通信情報やCookie等を利用する場合があります。広告は診断・貯金計算・チェックリストには設置せず、情報ガイドの広告スクリプトは入力内容や端末内に保存された診断データにアクセスできない分離された広告枠で実行されるよう設定しています。詳細やCookie等の拒否方法は<a href="https://corp.ninja.co.jp/privacy/cookie/" target="_blank" rel="noopener noreferrer">忍者ツールズのCookie等に関する方針</a>をご確認ください。</p>
 <p class="legal">メールやXのDMでご連絡いただいた場合、メールアドレス・Xアカウント名・ご連絡内容等はご依頼・お問い合わせの確認および必要な対応のために使用します。法令等に基づく場合を除き、本人の同意なく問い合わせ内容を第三者に提供しません。外部サービスの利用には各サービスの方針が適用されます。個人情報に関するお問い合わせは上記メールアドレスまたは公式Xへご連絡ください。</p>
 <h3>広告掲載について</h3>
-<p class="legal">広告リンクを設定した場合、広告を識別できるようPRと表示します。リンク経由で申込み等が行われると運営者が報酬を受け取る場合があります。利用は任意であり、個別のサービスの料金・条件は掲載先でご確認ください。広告先によるCookie等の利用については、各広告先の方針をご確認ください。<span id="adStatus">通信費ガイドで広告リンクを掲載しています。</span></p>
+<p class="legal">広告リンクを設定した場合、広告を識別できるようPRと表示します。リンク経由で申込み等が行われると運営者が報酬を受け取る場合があります。利用は任意であり、個別のサービスの料金・条件は掲載先でご確認ください。広告先によるCookie等の利用については、各広告先の方針をご確認ください。<span id="adStatus">転職・通信費・不用品買取ガイドで広告リンクを掲載しています。</span></p>
 <h3>免責事項</h3>
 <p class="legal">本サイトは一般的な情報と概算を提供するもので、個別の受給資格、退職の可否、健康状態を判定するものではありません。制度の改正や自治体・勤務先等の条件により実際の結果は異なります。</p>
 </section>

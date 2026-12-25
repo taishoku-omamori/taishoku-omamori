@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://taishoku-omamori.taishoku-omamori.workers.dev/sitemap.xml
