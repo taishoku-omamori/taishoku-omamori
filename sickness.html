@@ -1,0 +1,216 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#23684f"><title>傷病手当金の受給額を計算｜退職お守り</title><meta name="description" content="標準報酬月額と休養期間から、健康保険の傷病手当金の目安を試算。"><meta name="robots" content="index,follow"><link rel="canonical" href="https://taishoku-omamori.taishoku-omamori.workers.dev/sickness"><link rel="icon" type="image/png" sizes="96x96" href="/favicon.png"><meta property="og:type" content="website"><meta property="og:site_name" content="退職お守り"><meta property="og:url" content="https://taishoku-omamori.taishoku-omamori.workers.dev/sickness"><meta property="og:title" content="傷病手当金の受給額を計算"><meta property="og:description" content="標準報酬月額と休養期間から、健康保険の傷病手当金の目安を試算。"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary"><meta property="og:image" content="https://taishoku-omamori.taishoku-omamori.workers.dev/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1254">
+<meta property="og:image:height" content="1254">
+<meta property="og:image:alt" content="退職お守りの緑色のお守り">
+<meta name="twitter:image" content="https://taishoku-omamori.taishoku-omamori.workers.dev/og-image.png">
+<meta name="twitter:image:alt" content="退職お守りの緑色のお守り">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f5ef;color:#172d36;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Sans",Meiryo,sans-serif}
+main,footer{max-width:720px;margin:auto;padding:16px}header{background:#172d36;color:white;padding:24px 20px 28px}header>div{max-width:680px;margin:auto}
+header small{color:#a9e1cd;letter-spacing:.12em;font-weight:bold}h1{font-size:clamp(27px,7vw,38px);line-height:1.22;letter-spacing:-.035em;margin:12px 0 9px}header p{margin:0;color:#d4e4e5;font-size:14px}
+h2{font-size:23px;line-height:1.4;margin:0 0 12px}h3{font-size:18px;line-height:1.4;margin:24px 0 8px}p{margin:8px 0 14px}section,article{background:white;border:1px solid #dce5e2;border-radius:17px;margin:0 0 16px;padding:19px;box-shadow:0 6px 22px #17382e08}
+form{margin:0}fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-weight:800;font-size:17px;margin-bottom:12px}
+.field{display:block;margin:13px 0}.field b{display:block;font-size:14px;margin-bottom:5px}.unit{display:flex;align-items:center;gap:9px}.unit input{flex:1;min-width:0}
+input:not([type=checkbox]),select{width:100%;border:1px solid #acbdb8;border-radius:10px;background:#fbfdfc;color:#172d36;font:inherit;font-size:16px;padding:11px;min-height:46px}
+input:focus,select:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #edb74c;outline-offset:2px}small,.muted{color:#526762;font-size:13px;line-height:1.6}.sub{font-size:14px;color:#526762}
+details{border:1px solid #dce5e2;border-radius:12px;padding:13px;margin:15px 0;background:#f8faf9}summary{font-weight:bold;cursor:pointer}details[open] summary{margin-bottom:10px}.check{display:flex;gap:10px;align-items:flex-start;margin:13px 0;font-size:14px}.check input{width:19px;height:19px;flex-shrink:0;accent-color:#176a55;margin-top:3px}
+button,.btn{display:block;width:100%;padding:13px 12px;border:0;border-radius:11px;background:#176a55;color:white;font:inherit;font-weight:bold;cursor:pointer;text-align:center;text-decoration:none;min-height:48px}button:active,.btn:active{transform:scale(.99)}button.secondary,.btn.secondary{background:#233d47}.outline{background:white!important;color:#176a55!important;border:1px solid #176a55!important}.notice{background:#fff4dc;border:1px solid #f0ce88;padding:12px;border-radius:10px;color:#63430b;margin:10px 0;font-size:13px}
+[hidden]{display:none!important}.result{scroll-margin-top:14px}.hero{background:#172d36;color:white;border-radius:14px;padding:19px;text-align:center}.hero small{color:#c1d9d6}.hero strong{display:block;color:#b6efca;font-size:clamp(40px,12vw,64px);line-height:1.1;margin:9px 0;font-variant-numeric:tabular-nums}.hero strong span{font-size:20px}.hero p{margin:9px 0 0;font-size:14px}.meter{height:8px;background:#42565c;border-radius:10px;overflow:hidden;margin:18px 0 4px}.meter div{height:100%;background:#b6efca;transition:width .35s}
+.rank{display:flex;align-items:center;gap:14px;padding:14px;background:#ebf4ee;border-radius:12px;margin:12px 0}.rank strong{font-size:44px;line-height:1;color:#176a55}.rank.d,.rank.c{background:#fff0e5}.rank.d strong,.rank.c strong{color:#a94922}.rank p{margin:0;font-size:14px}.metric{background:#f1f6f3;padding:13px;border-radius:11px;margin:10px 0}.metric b{display:block;font-size:22px;color:#176a55}.metric small{display:block}
+.tablewrap{overflow:auto;margin:12px -6px 6px;scrollbar-color:#98b3a7 transparent;border:1px solid #dce5e2;border-radius:12px}table{border-collapse:collapse;font-size:13px;min-width:690px;width:100%;background:white}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #e3ebe7;vertical-align:top;white-space:nowrap}thead th{background:#e8f1ec;color:#27453c}th:first-child{position:sticky;left:0;background:#f4f8f5;z-index:1}td small{display:block;font-size:11px}.bad{color:#a63d25}.good{color:#176a55}
+.ads{display:grid;gap:10px}.ad{border:1px solid #dce5e2;border-radius:12px;padding:13px}.ad h3{margin:0 0 6px}.ad p{font-size:13px;color:#526762;margin:0 0 10px}.ad small{display:block;margin-top:7px}.ad a[aria-disabled=true]{background:#e8eeeb;color:#4c6259;cursor:default}.faq h3{font-size:16px}.legal{font-size:13px;color:#526762}article a,footer a{color:#176a55;overflow-wrap:anywhere}footer{padding-top:0;padding-bottom:32px}nav{display:flex;gap:14px;flex-wrap:wrap}nav a{color:#176a55;font-size:13px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row2 .field{margin:8px 0}.source-list{padding-left:20px;font-size:13px}
+@media(max-width:360px){main,footer{padding:10px}section,article{padding:14px}.row2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.meter div{transition:none}button:active,.btn:active{transform:none}}
+
+.support-grid{display:grid;gap:10px}.support-card{padding:15px;border:1px solid #dce5e2;border-radius:13px;background:#fff}.support-card.hit{border-color:#79aa93;background:#f4faf6}.support-card h4{margin:6px 0;font-size:17px}.support-card p{font-size:14px;margin:8px 0}.support-card a,.calendar a,.field a{color:#176a55;text-underline-offset:3px;overflow-wrap:anywhere}.status{display:inline-block;border-radius:7px;padding:3px 8px;font-size:12px;font-weight:bold;background:#edf1ef;color:#526762}.hit .status{background:#dcefe2;color:#14523f}.support-summary{padding:14px;background:#e7f2ea;border-radius:12px;margin:12px 0}.support-summary b{font-size:20px;color:#176a55}.calendar{display:grid;gap:10px;padding:0;list-style:none}.calendar li{border-left:3px solid #8dbba5;background:#f7faf7;padding:12px;border-radius:0 10px 10px 0}.calendar b{display:block;color:#176a55;font-size:14px}.calendar h4{font-size:16px;margin:3px 0}.calendar p{font-size:14px;margin:5px 0}.calendar label{display:flex;gap:10px;align-items:flex-start;font-size:14px}.calendar input{flex-shrink:0;width:20px;height:20px;accent-color:#176a55}.soft{background:#eef7ee;border-radius:10px;padding:12px;font-size:14px;color:#244f40}.urgent{background:#fff3dd;border:1px solid #e9cd96;border-radius:12px;padding:14px}.urgent a{color:#176a55;font-weight:bold}.ad a[aria-disabled=true]{pointer-events:none}.result h3{margin-top:28px}.support-card h4,.calendar h4{overflow-wrap:anywhere}.support-grid{grid-template-columns:1fr}
+
+/* Tap-to-open guide and independent benefit calculators */
+.guide-topic,.mini-tool{padding:0;margin:9px 0;background:#f8faf9;border:1px solid #dce5e2;border-radius:12px;overflow:hidden;scroll-margin-top:12px}
+.guide-topic>summary,.mini-tool>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;min-height:56px;color:#172d36;line-height:1.5}
+.guide-topic>summary::-webkit-details-marker,.mini-tool>summary::-webkit-details-marker{display:none}
+.guide-topic>summary::after,.mini-tool>summary::after{content:"＋";flex:0 0 28px;text-align:center;font-size:20px;color:#176a55;background:#e6f0e9;border-radius:8px}
+.guide-topic[open]>summary::after,.mini-tool[open]>summary::after{content:"−"}
+.guide-topic[open]>summary,.mini-tool[open]>summary{margin:0;border-bottom:1px solid #dce5e2;background:#eef6f0}
+.guide-topic summary h3,.mini-tool summary h3{margin:0;font-size:16px;flex:1}
+.guide-topic>p{margin:0;padding:14px;line-height:1.8}
+#guide #faq{margin-top:30px}
+.quick-links{display:grid;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid #dce5e2}
+.quick-links a{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f5faf6;border:1px solid #9bbfad;border-radius:10px;padding:11px 13px;min-height:48px;font-size:15px;color:#176a55;font-weight:700;text-decoration:none}
+.quick-links a::after{content:"›";font-size:21px}
+.mini-body{padding:14px;background:#fff}
+.mini-body .field:first-of-type{margin-top:4px}
+.mini-result{margin-top:14px;scroll-margin-top:14px}
+.mini-result .hero strong{font-size:clamp(26px,8vw,38px);overflow-wrap:anywhere}
+.mini-result p{overflow-wrap:anywhere}
+.mini-metrics{display:grid;gap:8px;margin:10px 0}
+.mini-metrics .metric{margin:0}
+.mini-body a:not(.btn){color:#176a55;overflow-wrap:anywhere}
+@media(min-width:500px){.mini-metrics{grid-template-columns:1fr 1fr}.mini-metrics .metric:last-child{grid-column:1/-1}}
+input::placeholder{color:#74817c;opacity:1}
+/* Optional, privacy-first sharing */
+.share-panel{padding:0;background:#f5faf6;border:1px solid #9bbfad;overflow:hidden}
+.share-panel>summary{padding:14px;color:#176a55;min-height:48px}
+.share-panel[open]>summary{margin:0;border-bottom:1px solid #dce5e2}
+.share-inner{padding:14px;background:white}
+.share-inner .check{margin:8px 0}
+.share-label{font-size:14px;font-weight:700;display:block;margin:12px 0 6px}
+#shareText{display:block;width:100%;padding:10px;border:1px solid #acbdb8;border-radius:10px;background:#f8faf9;color:#172d36;font:inherit;font-size:16px;resize:vertical;line-height:1.6}
+.share-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.share-grid>*{min-width:0;font-size:14px;padding:12px 5px}
+.share-x{background:#172d36}.share-line{background:#087d41}
+.share-image-panel{margin:12px 0 0;padding:10px}
+.share-image-body{display:grid;gap:8px}
+#shareImage{width:100%;height:auto;border-radius:10px;display:block;border:1px solid #dce5e2}
+#shareStatus:empty{display:none}
+@media(max-width:320px){.share-grid{grid-template-columns:1fr}}
+
+/* Local-only planning and printable report */
+.plan-tools{display:grid;gap:9px;margin:16px 0}.plan-tools button{margin:0}
+.chart-panel{border:1px solid #dce5e2;border-radius:14px;padding:13px;background:#fbfdfc;margin:12px 0}
+.asset-chart{display:block;width:100%;height:auto;overflow:visible}
+.chart-legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;font-weight:700;margin:8px 0}
+.chart-legend span::before{content:"";display:inline-block;width:22px;margin-right:6px;border-top:3px solid #176a55;vertical-align:middle}
+.chart-legend span:nth-child(2)::before{border-top:3px dashed #5264a6}
+.chart-legend span:nth-child(3)::before{border-top:2px dotted #aa4934}
+.chart-summary{display:grid;gap:7px;margin:12px 0}.chart-summary p{margin:0;padding:8px 10px;background:#edf4ef;border-radius:8px;font-size:14px}
+.chart-summary p:last-child{background:#eff1fa}.chart-summary b{display:block}
+.compact-table table{min-width:0;font-size:13px}.compact-table th,.compact-table td{white-space:normal;overflow-wrap:anywhere;padding:9px 7px}
+#planTable table{min-width:290px;table-layout:fixed}#planTable th:first-child{width:29%}#planTable button{font-size:12px;min-height:38px;padding:7px 3px;margin:4px 0}
+#planTable .delete-plan{color:#a63d25!important;border-color:#d6aaa0!important}
+#planTable thead th:not(:first-child){overflow-wrap:anywhere}
+.local-note{font-size:13px;color:#526762;line-height:1.6}
+.local-actions{display:grid;gap:8px;margin:12px 0}.local-actions button{font-size:14px}
+.progress-list{display:grid;gap:4px;padding:0;list-style:none}.progress-list label{display:flex;gap:10px;align-items:flex-start;padding:11px 8px;background:#f4f8f5;border-radius:9px;font-size:15px}
+.progress-list input{width:21px;height:21px;flex-shrink:0;accent-color:#176a55;margin:2px 0}
+#progressPanel,#planPanel{scroll-margin-top:14px}
+#progressCount{display:block;font-size:17px;color:#176a55}
+.calendar input:checked+span,.progress-list input:checked+span{color:#176a55;text-decoration:line-through}
+#printReport{display:none}
+@media(min-width:500px){.chart-summary{grid-template-columns:1fr 1fr}.local-actions{grid-template-columns:1fr 1fr}}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+ html,body{background:#fff!important;color:#172d36!important;margin:0!important;padding:0!important;font:10pt/1.4 sans-serif;scroll-behavior:auto}
+ body.print-ready>header,body.print-ready>main,body.print-ready>footer{display:none!important}
+ body.print-ready>#printReport{display:block!important;width:100%;max-width:none;margin:0;padding:0}
+ #printReport *{box-shadow:none!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #printReport .print-sheet{margin:0;padding:0;break-after:page;page-break-after:always}
+ #printReport .print-sheet:last-child{break-after:auto;page-break-after:auto}
+ #printReport h1{font-size:19pt;margin:0 0 3mm;line-height:1.2}
+ #printReport h2{font-size:13pt;margin:4mm 0 2mm;line-height:1.3}
+ #printReport p{margin:1.4mm 0;font-size:9.5pt;line-height:1.45}
+ #printReport .print-head{border-bottom:1px solid #a9bdb2;padding-bottom:2mm;margin-bottom:3mm}
+ #printReport .print-top{display:grid;grid-template-columns:1fr 1fr;gap:2mm;margin:2mm 0}
+ #printReport .print-top div{border:1px solid #c9d8d0;border-radius:2mm;padding:2mm;break-inside:avoid}
+ #printReport .print-top strong{display:block;font-size:14pt;color:#176a55;overflow-wrap:anywhere}
+ #printReport .chart-panel{padding:2mm;margin:2mm 0;break-inside:avoid}
+ #printReport .asset-chart{max-height:91mm}
+ #printReport .chart-legend{font-size:9pt;margin:1mm 0}
+ #printReport .print-items{padding:0;list-style:none;margin:0}
+ #printReport .print-items li{border-bottom:1px solid #d6dfda;padding:1.5mm 0;break-inside:avoid;page-break-inside:avoid}
+ #printReport .print-items b{font-size:10pt}
+ #printReport .print-items p{margin:0.5mm 0;font-size:9pt}
+ #printReport .print-caution{color:#455b51;font-size:8.5pt}
+}
+.pr-policy{font-size:12px!important;line-height:1.6;margin:12px 0 0!important;color:#e1efea!important}.ad a[aria-disabled=true]{display:none}.ad a[data-url]:not([href]){display:none}.next-guide{display:grid;gap:9px;margin:12px 0}.next-guide a{display:block;padding:13px;border:1px solid #9bbfad;border-radius:10px;background:#f5faf6;color:#176a55;text-decoration:none;font-weight:700}.next-guide small{display:block;font-weight:400;margin-top:3px}
+</style></head><body><header><div><a href="/" style="color:#b6efca;text-decoration:none;font-weight:750">← 退職お守り</a><h1>傷病手当金の受給額を計算</h1><p>標準報酬月額と休養期間から、健康保険の傷病手当金の目安を試算。</p></div></header><main><section><details class="mini-tool" id="sickness-tool" open>
+<summary>計算フォーム</summary>
+<div class="mini-body">
+<form id="sicknessForm" autocomplete="off">
+<label class="field"><b>直近12ヶ月の平均額面月収（標準報酬月額の目安）</b><span class="unit"><input id="sGross" type="number" min="0.1" max="139" step="0.1" inputmode="decimal" placeholder="例：30" required>万円</span><small>できれば支給開始月までの直近12ヶ月の標準報酬月額の平均を入力。額面月収は代用した概算です。健康保険の加入が12ヶ月未満の場合は計算の基礎額が異なります。加入中の健康保険へ確認してください。</small></label>
+<label class="field"><b>休職・療養予定の期間</b><span class="unit"><input id="sMonths" type="number" min="1" max="18" step="1" inputmode="numeric" placeholder="例：3" required>ヶ月</span><small>1〜18ヶ月（1ヶ月＝30日で試算）。</small></label>
+<button type="submit">傷病手当金の金額を計算する</button>
+</form>
+<div class="mini-result" id="sResult" hidden aria-live="polite">
+<div class="hero"><small>一定の要件を満たす場合の参考額</small><strong id="sTotal">—</strong><p id="sPeriod"></p></div>
+<div class="mini-metrics">
+<div class="metric"><small>1日あたりの支給目安</small><b id="sDaily"></b></div>
+<div class="metric"><small>1ヶ月（30日分）の支給目安</small><b id="sMonthly"></b></div>
+</div>
+<p class="sub" id="sFirst"></p>
+</div>
+<p class="notice"><b>退職前に確認しておきたいこと</b><br>退職後も継続して受け取るには、退職日までの健康保険の継続加入期間が原則1年以上で、退職日にすでに受給中または支給条件を満たす状態であること（労務不能・待期成立など）が必要です。退職日に出勤すると継続給付を受けられない場合があります。退職前に保険者へ確認してください。</p>
+<p class="muted">仕事以外の病気やけがで働けず、連続3日間の待期が成立し、給与が支払われない場合の4日目以降を想定。給与が一部支払われる場合は差額の調整があります。支給開始から通算1年6ヶ月が上限で、過去の受給・給与・年金等による調整はこの2項目試算には含んでいません。失業保険と二重に受け取る前提の計算ではありません。加入中の健康保険とハローワークへ確認してください。</p>
+<p class="muted"><a href="https://www.kyoukaikenpo.or.jp/benefit/injury_and_sickness_allowance/" target="_blank" rel="noopener noreferrer">協会けんぽ：支給額・支給条件・退職後の継続給付</a></p>
+</div>
+</details><p class="muted">制度確認日：2026年12月26日。将来の制度改定は未反映です。</p><a class="btn outline" href="/">1分診断で自分の状況を確認</a><p> <a href="/unemployment">失業保険の計算</a></p></section></main><footer><nav><a href="/">1分診断</a>　<a href="/simulator">詳細計算</a>　<a href="/plans">保存プラン</a>　<a href="/tasks">手続き</a>　<a href="/guide">退職ガイド</a></nav><p class="muted"><a href="/guide#privacy">プライバシー・免責事項</a>　<a href="/guide#contact">お問い合わせ</a></p><p class="muted">© 2026 退職お守り</p></footer><script>"use strict";
+const $=id=>document.getElementById(id), txt=(id,s)=>$(id).textContent=s;
+const num=id=>$(id).value===""?null:Number($(id).value);
+const yen=v=>Math.round(v).toLocaleString("ja-JP")+"円";
+const man=v=>(Math.round(v/1000)/10).toLocaleString("ja-JP")+"万円";
+const dayMS=86400000;
+function todayJST(){
+ const a=new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date());
+ const p=k=>Number(a.find(x=>x.type===k).value);
+ return new Date(Date.UTC(p("year"),p("month")-1,p("day")));
+}
+const plusDays=(d,n)=>new Date(d.getTime()+n*dayMS);
+function plusMonths(d,n){
+ const y=d.getUTCFullYear(),m=d.getUTCMonth()+n;
+ const last=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+ return new Date(Date.UTC(y,m,Math.min(d.getUTCDate(),last)));
+}
+const fmt=d=>d.getUTCFullYear()+"年"+(d.getUTCMonth()+1)+"月"+d.getUTCDate()+"日";
+const monthKey=d=>d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0");
+const weekday=d=>d.getUTCDay()!==0&&d.getUTCDay()!==6;
+function lastWork(d,leave){
+ let p=new Date(d);
+ while(!weekday(p))p=plusDays(p,-1);
+ for(let i=0;i<leave;i++){do{p=plusDays(p,-1)}while(!weekday(p))}
+ return p;
+}
+// MHLW: basic allowance formula and age caps, effective 2026-08-01.
+function benefitDaily(gross,age){
+ if(![29,34,39,44,59,64].includes(age)||!Number.isFinite(gross)||gross<=0)return 0;
+ const cap=age===29?14900:age===59?18220:age===64?17400:16540;
+ const w=Math.max(3203,Math.min(cap,Math.floor(gross/30+1e-8)));
+ let value;
+ if(w<5480)value=0.8*w;
+ else if(age===64){
+  value=w<=12120?Math.min(0.8*w-0.35*(w-5480)/(12120-5480)*w,0.05*w+12120*0.4):0.45*w;
+ }else value=w<=13490?0.8*w-0.3*(w-5480)/(13490-5480)*w:0.5*w;
+ return Math.max(2562,Math.floor(value+1e-8));
+}
+function benefitDays(months,age,reason){
+ if(!["self","repeat","company"].includes(reason)||![29,34,39,44,59,64].includes(age)||!Number.isFinite(months))return 0;
+ if(reason!=="company")return months<12?0:months<120?90:months<240?120:150;
+ if(months<6)return 0;
+ const row=age===29?[90,90,120,180,0]:age===34?[90,120,180,210,240]:age<=44?[90,150,180,240,270]:age===59?[90,180,240,270,330]:[90,150,180,210,240];
+ return row[months<12?0:months<60?1:months<120?2:months<240?3:4];
+}
+// Standalone estimates never change, save or transmit the inputs/results of the main diagnosis.
+function calcUnemployment(e){
+ if(e)e.preventDefault();
+ if(!$("unemploymentForm").checkValidity()){$("unemploymentForm").reportValidity();return}
+ const age=num("uAge"),gross=num("uGross"),months=num("uYears"),reason=$("uReason").value;
+ const invalidCombo=age===29&&months===240;
+ const daily=benefitDaily(gross*10000,age),days=invalidCombo?0:benefitDays(months,age,reason);
+ if(!daily||months===null)return;
+ $("uResult").hidden=false;
+ txt("uDaily",yen(daily)+"／日");
+ txt("uDays",days?days+"日":"算出できません");
+ txt("uTotal",days?yen(daily*days):"要確認");
+ txt("uFirst",days?(reason==="company"?"約1ヶ月後":"約2ヶ月後"):"要確認");
+ txt("uWait",days?(reason==="company"?"待期7日・給付制限なしと仮定。":"待期7日＋原則1ヶ月の給付制限。")+"その後の失業認定と振込日程によって変動します。":"加入期間・離職理由の認定結果によって異なります。");
+ txt("uNotice",invalidCombo?"30歳未満・加入20年以上の組み合わせは公式の日数表では対象区分がありません。入力を確認してください。":!days?"入力された加入期間では通常の受給要件に不足する可能性があります。日額は参考値であり、総額・振込時期は算出していません。病気等による正当な理由のある離職などは別の条件が適用される場合があります。":"受給資格決定後からの日程です。退職日からではありません。離職票の到着・申込み・認定日・金融機関等で異なります。過去の加入期間や受給資格、失業認定により実額は変動し、全日数の受給は保証されません。");
+}
+function sicknessEstimate(monthly,months){
+ const daily=Math.round(Math.round(monthly/30/10)*10*2/3);
+ const period=months*30,payable=Math.max(0,period-3);
+ return {daily,monthly:daily*30,total:daily*payable,period,payable};
+}
+function calcSickness(e){
+ if(e)e.preventDefault();
+ if(!$("sicknessForm").checkValidity()){$("sicknessForm").reportValidity();return}
+ const gross=num("sGross"),months=num("sMonths");
+ if(!Number.isFinite(gross)||gross<=0||!Number.isInteger(months)||months<1||months>18)return;
+ const r=sicknessEstimate(gross*10000,months);
+ $("sResult").hidden=false;
+ txt("sTotal",yen(r.total));
+ txt("sPeriod",months+"ヶ月（"+r.period+"日）療養した場合の合計目安");
+ txt("sDaily",yen(r.daily)+"／日");
+ txt("sMonthly",yen(r.monthly));
+ txt("sFirst","初回の30日間は待期3日を差し引いた27日分で "+yen(r.daily*27)+" が目安。合計は無給で連続療養し、最初の3日を除く "+r.payable+" 日分です。すでに待期が成立している方の額や実際の暦日数は異なります。");
+}
+
+$("sicknessForm").addEventListener("submit",calcSickness);</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9429d4e0b4594275a061e388ad4f8172"}'></script><!-- End Cloudflare Web Analytics --></body></html>

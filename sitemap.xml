@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://taishoku-omamori.taishoku-omamori.workers.dev/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://taishoku-omamori.taishoku-omamori.workers.dev/</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://taishoku-omamori.taishoku-omamori.workers.dev/savings</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://taishoku-omamori.taishoku-omamori.workers.dev/benefits</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://taishoku-omamori.taishoku-omamori.workers.dev/checklist</loc><lastmod>2026-12-24</lastmod></url>
@@ -9,4 +9,9 @@
   <url><loc>https://taishoku-omamori.taishoku-omamori.workers.dev/mobile</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://taishoku-omamori.taishoku-omamori.workers.dev/electricity</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://taishoku-omamori.taishoku-omamori.workers.dev/sell</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://taishoku-omamori.taishoku-omamori.workers.dev/guide</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://taishoku-omamori.taishoku-omamori.workers.dev/simulator</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://taishoku-omamori.taishoku-omamori.workers.dev/tasks</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://taishoku-omamori.taishoku-omamori.workers.dev/unemployment</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://taishoku-omamori.taishoku-omamori.workers.dev/sickness</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>
